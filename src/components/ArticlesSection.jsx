@@ -112,9 +112,12 @@ export default function ArticlesSection({ customUserId = 'ALL', lang = 'tr' }) {
     setFeedback(null);
 
     try {
+      const token = sessionStorage.getItem('medar_admin_token') || '';
       const res = await fetch(`${API_BASE}/scholar/sync`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: token
+          ? { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
+          : { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user: selectedUserId })
       });
       const data = await res.json();

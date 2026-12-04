@@ -206,10 +206,15 @@ export default function AdminPage() {
     }
   };
 
+  const authHeaders = (extra = {}) => {
+    const token = sessionStorage.getItem('medar_admin_token') || '';
+    return token ? { Authorization: `Bearer ${token}`, ...extra } : { ...extra };
+  };
+
   const fetchApplications = async () => {
     setApplicationsLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/applications`);
+      const res = await fetch(`${API_BASE}/applications`, { headers: authHeaders() });
       const data = await res.json();
       if (data.success) {
         setApplications(data.applications || []);
@@ -294,7 +299,7 @@ export default function AdminPage() {
 
       const url = editingTeamId ? `${API_BASE}/team/${editingTeamId}` : `${API_BASE}/team`;
       const method = editingTeamId ? 'PUT' : 'POST';
-      const res = await fetch(url, { method, body: fd });
+      const res = await fetch(url, { method, headers: authHeaders(), body: fd });
       const data = await res.json();
       if (res.ok && data.success) {
         showToast(data.message || 'Ekip üyesi kaydedildi.');
@@ -313,7 +318,7 @@ export default function AdminPage() {
   const handleDeleteTeamMember = async (id, name) => {
     if (!window.confirm(`"${name}" kaydını silmek istediğinize emin misiniz?`)) return;
     try {
-      const res = await fetch(`${API_BASE}/team/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE}/team/${id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();
       if (res.ok && data.success) {
         showToast('Üye silindi.');
@@ -359,6 +364,7 @@ export default function AdminPage() {
 
       if (res.ok && data.success) {
         sessionStorage.setItem('medar_admin_user', JSON.stringify(data.user));
+        if (data.token) sessionStorage.setItem('medar_admin_token', data.token);
         setCurrentUser(data.user);
         showToast(`Hoş geldiniz, ${data.user.name}`);
       } else {
@@ -373,6 +379,7 @@ export default function AdminPage() {
 
   const handleLogout = () => {
     sessionStorage.removeItem('medar_admin_user');
+    sessionStorage.removeItem('medar_admin_token');
     setCurrentUser(null);
     showToast('Oturum kapatıldı.', 'info');
   };
@@ -406,6 +413,7 @@ export default function AdminPage() {
 
       const res = await fetch(`${API_BASE}/posts`, {
         method: 'POST',
+        headers: authHeaders(),
         body: formData
       });
       const data = await res.json();
@@ -437,7 +445,7 @@ export default function AdminPage() {
     if (!window.confirm(`"${title}" başlıklı paylaşımı silmek istediğinize emin misiniz?`)) return;
 
     try {
-      const res = await fetch(`${API_BASE}/posts/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE}/posts/${id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();
       if (res.ok && data.success) {
         showToast('Paylaşım başarıyla silindi.');
@@ -523,7 +531,7 @@ export default function AdminPage() {
       const url = editingProjectId ? `${API_BASE}/projects/${editingProjectId}` : `${API_BASE}/projects`;
       const method = editingProjectId ? 'PUT' : 'POST';
 
-      const res = await fetch(url, { method, body: formData });
+      const res = await fetch(url, { method, headers: authHeaders(), body: formData });
       const data = await res.json();
 
       if (res.ok && data.success) {
@@ -544,7 +552,7 @@ export default function AdminPage() {
     try {
       const res = await fetch(`${API_BASE}/projects/${project.id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ status: newStatus })
       });
       const data = await res.json();
@@ -564,7 +572,7 @@ export default function AdminPage() {
     if (!window.confirm(`"${title}" projesini silmek istediğinize emin misiniz?`)) return;
 
     try {
-      const res = await fetch(`${API_BASE}/projects/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE}/projects/${id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();
       if (res.ok && data.success) {
         showToast('Proje başarıyla silindi.');
@@ -585,7 +593,7 @@ export default function AdminPage() {
     if (!window.confirm(`${applicantName} adlı adayın başvuru kaydını silmek istediğinize emin misiniz?`)) return;
 
     try {
-      const res = await fetch(`${API_BASE}/applications/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE}/applications/${id}`, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();
       if (res.ok && data.success) {
         showToast('Başvuru kaydı silindi.');

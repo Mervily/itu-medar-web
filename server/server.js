@@ -3,20 +3,122 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const db = require('./database');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const AUTH_SECRET = process.env.AUTH_SECRET || crypto.randomBytes(32).toString('hex');
+const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 saat
 
-// Middleware
-app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.disable('x-powered-by');
+
+// Güvenlik HTTP başlıkları
+app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+});
+
+// CORS (üretimde ALLOWED_ORIGINS env ile sınırlandırılabilir)
+const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+app.use(cors({
+    origin: (origin, cb) => {
+        if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+            return cb(null, true);
+        }
+        if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+            return cb(null, true);
+        }
+        return cb(new Error('CORS policy violation'));
+    }
+}));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+
+// Basit bellek içi Rate Limiter (brute-force ve form spam koruması)
+function createRateLimiter(maxHits, windowMs, message) {
+    const store = new Map();
+    return (req, res, next) => {
+        const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+        const now = Date.now();
+        const entry = store.get(ip);
+        if (!entry || now > entry.resetAt) {
+            store.set(ip, { count: 1, resetAt: now + windowMs });
+            return next();
+        }
+        if (entry.count >= maxHits) {
+            return res.status(429).json({ success: false, error: message, message });
+        }
+        entry.count += 1;
+        return next();
+    };
+}
+
+const loginLimiter = createRateLimiter(15, 15 * 60 * 1000, 'Çok fazla giriş denemesi. Lütfen 15 dakika sonra tekrar deneyiniz.');
+const publicFormLimiter = createRateLimiter(20, 15 * 60 * 1000, 'Çok fazla gönderim yapıldı. Lütfen daha sonra tekrar deneyiniz.');
+
+// HMAC-SHA256 İmzalı Oturum Token Yardımcıları
+function safeEqualStr(a, b) {
+    const bufA = Buffer.from(String(a || ''), 'utf8');
+    const bufB = Buffer.from(String(b || ''), 'utf8');
+    if (bufA.length !== bufB.length) return false;
+    return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function signAuthToken(user) {
+    const payload = Buffer.from(JSON.stringify({
+        username: user.username,
+        name: user.name,
+        role: user.role,
+        exp: Date.now() + TOKEN_TTL_MS
+    })).toString('base64url');
+    const sig = crypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
+    return `${payload}.${sig}`;
+}
+
+function verifyAuthToken(token) {
+    if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+    const [payload, sig] = token.split('.');
+    const expected = crypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
+    if (!safeEqualStr(sig, expected)) return null;
+    try {
+        const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+        if (!parsed.exp || Date.now() > parsed.exp) return null;
+        return parsed;
+    } catch {
+        return null;
+    }
+}
+
+function requireAdmin(req, res, next) {
+    const authHeader = req.headers.authorization || '';
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    const user = verifyAuthToken(token);
+    if (!user) {
+        return res.status(401).json({ success: false, error: 'Yetkisiz erişim. Lütfen yönetici paneline giriş yapınız.' });
+    }
+    req.adminUser = user;
+    return next();
+}
 
 // Uploads dizinini hazırla
 const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+function safeUnlinkUpload(relUrl) {
+    if (!relUrl || typeof relUrl !== 'string' || !relUrl.startsWith('/uploads/')) return;
+    const resolved = path.resolve(uploadsDir, path.basename(relUrl));
+    if (resolved.startsWith(path.resolve(uploadsDir)) && fs.existsSync(resolved)) {
+        try { fs.unlinkSync(resolved); } catch (e) {}
+    }
 }
 
 // Örnek boş PDF oluştur (seed verileri için 404 vermemesi amacıyla)
@@ -27,8 +129,12 @@ if (!fs.existsSync(uploadsDir)) {
     }
 });
 
-// Statik Uploads ve Team Images servisi
-app.use('/uploads', express.static(uploadsDir));
+// Statik Uploads (sandbox CSP ile aktif betik çalıştırılmasını engeller) ve Team Images servisi
+app.use('/uploads', (req, res, next) => {
+    res.setHeader('Content-Security-Policy', 'sandbox');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    next();
+}, express.static(uploadsDir));
 app.use('/images', express.static(path.join(__dirname, '..', 'public', 'images')));
 
 // Multer Storage Yapılandırması
@@ -38,23 +144,30 @@ const storage = multer.diskStorage({
     },
     filename: (req, file, cb) => {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-        const ext = path.extname(file.originalname);
-        const baseName = path.basename(file.originalname, ext).replace(/[^a-zA-Z0-9_-]/g, '_');
+        const ext = path.extname(file.originalname).toLowerCase();
+        const baseName = path.basename(file.originalname, path.extname(file.originalname)).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60);
         cb(null, `${baseName}-${uniqueSuffix}${ext}`);
     }
 });
 
+const ALLOWED_EXTS = new Set(['jpeg', 'jpg', 'png', 'gif', 'webp', 'mp4', 'webm', 'pdf', 'doc', 'docx']);
+const ALLOWED_MIMES = new Set([
+    'image/jpeg', 'image/png', 'image/gif', 'image/webp',
+    'video/mp4', 'video/webm',
+    'application/pdf', 'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+]);
+
 const upload = multer({
     storage,
-    limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB limit
+    limits: { fileSize: 15 * 1024 * 1024 }, // 15 MB limit
     fileFilter: (req, file, cb) => {
-        const allowedTypes = /jpeg|jpg|png|gif|webp|mp4|webm|pdf|doc|docx/;
         const ext = path.extname(file.originalname).toLowerCase().replace('.', '');
-        const mime = file.mimetype.toLowerCase();
-        if (allowedTypes.test(ext) || allowedTypes.test(mime)) {
+        const mime = (file.mimetype || '').toLowerCase();
+        if (ALLOWED_EXTS.has(ext) && ALLOWED_MIMES.has(mime)) {
             cb(null, true);
         } else {
-            cb(new Error('Desteklenmeyen dosya formatı! Yalnızca resim, video veya PDF yükleyebilirsiniz.'));
+            cb(new Error('Desteklenmeyen dosya formatı! Yalnızca geçerli resim, video, PDF veya DOCX yükleyebilirsiniz.'));
         }
     }
 });
@@ -62,8 +175,8 @@ const upload = multer({
 // ==========================================
 // 1. AUTH / GİRİŞ ROTASI
 // ==========================================
-app.post('/api/auth/login', (req, res) => {
-    const { username, password } = req.body;
+app.post('/api/auth/login', loginLimiter, (req, res) => {
+    const { username, password } = req.body || {};
 
     // Desteklenen yetkili hesaplar (üretimde .env üzerinden yapılandırılır)
     const validUsers = [
@@ -83,19 +196,22 @@ app.post('/api/auth/login', (req, res) => {
         });
     }
 
-    const matched = validUsers.find(user => 
-        (user.u.toLowerCase() === (username || '').toLowerCase().trim()) && 
-        user.p === password
+    const matched = validUsers.find(user =>
+        (user.u.toLowerCase() === String(username || '').toLowerCase().trim()) &&
+        safeEqualStr(user.p, password)
     );
 
     if (matched) {
+        const userObj = {
+            username: matched.u,
+            name: matched.name,
+            role: matched.role
+        };
+        const token = signAuthToken(userObj);
         return res.json({
             success: true,
-            user: {
-                username: matched.u,
-                name: matched.name,
-                role: matched.role
-            },
+            token,
+            user: userObj,
             message: 'Giriş başarılı.'
         });
     } else {
@@ -162,7 +278,7 @@ app.get('/api/posts', (req, res) => {
 });
 
 // POST /api/posts (Yeni Paylaşım + Medya Yükleme)
-app.post('/api/posts', upload.single('media'), (req, res) => {
+app.post('/api/posts', requireAdmin, upload.single('media'), (req, res) => {
     const { type, title, publish_date, event_date, location, external_link, content } = req.body;
 
     if (!type || !title || !publish_date || !content) {
@@ -197,15 +313,12 @@ app.post('/api/posts', upload.single('media'), (req, res) => {
 });
 
 // DELETE /api/posts/:id
-app.delete('/api/posts/:id', (req, res) => {
+app.delete('/api/posts/:id', requireAdmin, (req, res) => {
     const { id } = req.params;
 
     db.get('SELECT media_url FROM posts WHERE id = ?', [id], (err, row) => {
         if (row && row.media_url) {
-            const filePath = path.join(__dirname, row.media_url);
-            if (fs.existsSync(filePath)) {
-                try { fs.unlinkSync(filePath); } catch (e) {}
-            }
+            safeUnlinkUpload(row.media_url);
         }
 
         db.run('DELETE FROM posts WHERE id = ?', [id], function(err) {
@@ -250,7 +363,7 @@ app.get('/api/projects', (req, res) => {
 });
 
 // POST /api/projects (Yeni Proje Ekleme)
-app.post('/api/projects', upload.single('media'), (req, res) => {
+app.post('/api/projects', requireAdmin, upload.single('media'), (req, res) => {
     const {
         code, title_tr, title_en, description_tr, description_en,
         tags_tr, tags_en, coordinator, budget, start_date, end_date,
@@ -297,7 +410,7 @@ app.post('/api/projects', upload.single('media'), (req, res) => {
 });
 
 // PUT /api/projects/:id (Güncelleme & Durum Toggle)
-app.put('/api/projects/:id', upload.single('media'), (req, res) => {
+app.put('/api/projects/:id', requireAdmin, upload.single('media'), (req, res) => {
     const { id } = req.params;
     const {
         code, title_tr, title_en, description_tr, description_en,
@@ -351,15 +464,12 @@ app.put('/api/projects/:id', upload.single('media'), (req, res) => {
 });
 
 // DELETE /api/projects/:id
-app.delete('/api/projects/:id', (req, res) => {
+app.delete('/api/projects/:id', requireAdmin, (req, res) => {
     const { id } = req.params;
 
     db.get('SELECT media_url FROM projects WHERE id = ?', [id], (err, row) => {
         if (row && row.media_url) {
-            const filePath = path.join(__dirname, row.media_url);
-            if (fs.existsSync(filePath)) {
-                try { fs.unlinkSync(filePath); } catch (e) {}
-            }
+            safeUnlinkUpload(row.media_url);
         }
 
         db.run('DELETE FROM projects WHERE id = ?', [id], function(err) {
@@ -374,7 +484,7 @@ app.delete('/api/projects/:id', (req, res) => {
 // 5. APPLICATIONS API (Başvurular & CV)
 // ==========================================
 // GET /api/applications
-app.get('/api/applications', (req, res) => {
+app.get('/api/applications', requireAdmin, (req, res) => {
     const { project_id, search } = req.query;
     let sql = `
         SELECT a.*, p.code AS project_code, p.title_tr AS current_project_title
@@ -404,7 +514,7 @@ app.get('/api/applications', (req, res) => {
 });
 
 // POST /api/applications (Yeni Başvuru Alımı)
-app.post('/api/applications', upload.single('cv'), (req, res) => {
+app.post('/api/applications', publicFormLimiter, upload.single('cv'), (req, res) => {
     const { applicant_name, applicant_surname, email, university, department, project_id, project_title, notes } = req.body;
 
     if (!applicant_name || !applicant_surname || !email || !university || !department) {
@@ -433,15 +543,12 @@ app.post('/api/applications', upload.single('cv'), (req, res) => {
 });
 
 // DELETE /api/applications/:id
-app.delete('/api/applications/:id', (req, res) => {
+app.delete('/api/applications/:id', requireAdmin, (req, res) => {
     const { id } = req.params;
 
     db.get('SELECT cv_url FROM applications WHERE id = ?', [id], (err, row) => {
         if (row && row.cv_url) {
-            const filePath = path.join(__dirname, row.cv_url);
-            if (fs.existsSync(filePath)) {
-                try { fs.unlinkSync(filePath); } catch (e) {}
-            }
+            safeUnlinkUpload(row.cv_url);
         }
 
         db.run('DELETE FROM applications WHERE id = ?', [id], function(err) {
@@ -482,7 +589,7 @@ app.get('/api/scholar/articles', async (req, res) => {
 });
 
 // POST /api/scholar/sync: Manuel tetikleme ile Google Scholar'dan güncel makaleleri çeker
-app.post('/api/scholar/sync', async (req, res) => {
+app.post('/api/scholar/sync', requireAdmin, async (req, res) => {
     try {
         const userId = req.body.user || req.query.user || 'ALL';
         const result = await scholarService.syncScholarArticles(userId);
@@ -503,7 +610,7 @@ app.get('/api/team', (req, res) => {
     });
 });
 
-app.post('/api/team', upload.single('photo'), (req, res) => {
+app.post('/api/team', requireAdmin, upload.single('photo'), (req, res) => {
     const {
         name, role_tr, role_en, category, department_tr, department_en,
         bio_tr, bio_en, research_tags_tr, research_tags_en,
@@ -539,7 +646,7 @@ app.post('/api/team', upload.single('photo'), (req, res) => {
     });
 });
 
-app.put('/api/team/:id', upload.single('photo'), (req, res) => {
+app.put('/api/team/:id', requireAdmin, upload.single('photo'), (req, res) => {
     const { id } = req.params;
     const {
         name, role_tr, role_en, category, department_tr, department_en,
@@ -584,7 +691,7 @@ app.put('/api/team/:id', upload.single('photo'), (req, res) => {
     });
 });
 
-app.delete('/api/team/:id', (req, res) => {
+app.delete('/api/team/:id', requireAdmin, (req, res) => {
     const { id } = req.params;
     db.run('DELETE FROM team_members WHERE id = ?', [id], function (err) {
         if (err) return res.status(500).json({ success: false, error: err.message });
@@ -596,14 +703,14 @@ app.delete('/api/team/:id', (req, res) => {
 // ==========================================
 // 6B. CONTACT FORM API (İletişim & KVKK Onayı)
 // ==========================================
-app.get('/api/contact', (req, res) => {
+app.get('/api/contact', requireAdmin, (req, res) => {
     db.all('SELECT * FROM contact_messages ORDER BY created_at DESC, id DESC', [], (err, rows) => {
-        if (err) return res.status(500).json({ success: false, error: err.message });
+        if (err) return res.status(500).json({ success: false, error: 'Sunucu hatası oluştu.' });
         res.json({ success: true, messages: rows });
     });
 });
 
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', publicFormLimiter, (req, res) => {
     const { full_name, email, phone, subject, message, kvkk_accepted } = req.body;
 
     if (!full_name || !email || !subject || !message) {
@@ -642,6 +749,16 @@ if (fs.existsSync(distDir)) {
         next();
     });
 }
+
+// Merkezi güvenli hata yakalayıcı (iç hata detaylarını istemciye sızdırmaz)
+app.use((err, req, res, next) => {
+    if (!err) return next();
+    if (err instanceof multer.MulterError || /Desteklenmeyen dosya formatı|CORS policy/i.test(err.message || '')) {
+        return res.status(400).json({ success: false, error: err.message });
+    }
+    console.error('Unhandled API Error:', err.message);
+    return res.status(500).json({ success: false, error: 'Sunucu tarafında beklenmeyen bir hata oluştu.' });
+});
 
 // Sunucuyu başlat
 app.listen(PORT, () => {

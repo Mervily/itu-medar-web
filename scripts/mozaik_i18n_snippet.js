@@ -470,7 +470,18 @@ const I18N_CODE = `(function(){
     });
   }
 
+  function escHtml(s){
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function openMailModal(email){
+    if (!/^[^\s@<>'"]+@[^\s@<>'"]+\.[^\s@<>'"]+$/.test(email)) return;
+    var safeEmail = escHtml(email);
     var old = document.getElementById('medar-mail-backdrop');
     if (old) old.remove();
     var isEn = (document.documentElement.lang === 'en');
@@ -488,14 +499,14 @@ const I18N_CODE = `(function(){
         '</div>' +
         '<div class="mm-body">' +
           '<div class="mm-addr">' +
-            '<span>' + email + '</span>' +
+            '<span>' + safeEmail + '</span>' +
             '<button type="button" class="mm-copy" id="medar-mail-copy">' + (isEn ? 'Copy' : 'Kopyala') + '</button>' +
           '</div>' +
           '<div class="mm-actions">' +
             '<a href="' + gmailUrl + '" target="_blank" rel="noopener noreferrer" class="mm-btn mm-btn--gmail">' + (isEn ? 'Open in Gmail' : 'Gmail ile Gönder') + '</a>' +
             '<a href="' + outlookUrl + '" target="_blank" rel="noopener noreferrer" class="mm-btn mm-btn--outlook">' + (isEn ? 'Outlook Web' : 'Outlook Web') + '</a>' +
           '</div>' +
-          '<a href="mailto:' + email + '" id="medar-mail-native" class="mm-native">' + (isEn ? 'Open in Default Desktop Mail App' : 'Varsayılan Masaüstü E-Posta Uygulamasında Aç') + '</a>' +
+          '<a href="mailto:' + encodeURIComponent(email) + '" id="medar-mail-native" class="mm-native">' + (isEn ? 'Open in Default Desktop Mail App' : 'Varsayılan Masaüstü E-Posta Uygulamasında Aç') + '</a>' +
         '</div>' +
       '</div>';
 
@@ -625,9 +636,10 @@ const I18N_CODE = `(function(){
         return terms.every(function(t){ return hay.indexOf(t) !== -1; });
       });
 
+      var safeQ = escHtml(rawQ);
       var html = '<div class="msr-head"><span>' + (isEn ? 'Search Results (' + matches.length + ')' : 'Arama Sonuçları (' + matches.length + ')') + '</span><span style="font-weight:600;color:#64748b;">' + (isEn ? 'ESC to close' : 'Kapatmak için ESC') + '</span></div>';
       if (matches.length === 0) {
-        html += '<div class="msr-empty">' + (isEn ? 'No matching results found for "' + rawQ + '". Try searching for Nurcan, Abdulhalim, Aytekin, MPI, Biosensor, Projects, or Contact.' : '"' + rawQ + '" için sonuç bulunamadı. Örnek: Nurcan, Abdulhalim, Aytekin, MPI, Biyosensör, Projeler, İletişim.') + '</div>';
+        html += '<div class="msr-empty">' + (isEn ? 'No matching results found for "' + safeQ + '". Try searching for Nurcan, Abdulhalim, Aytekin, MPI, Biosensor, Projects, or Contact.' : '"' + safeQ + '" için sonuç bulunamadı. Örnek: Nurcan, Abdulhalim, Aytekin, MPI, Biyosensör, Projeler, İletişim.') + '</div>';
       } else {
         matches.slice(0, 8).forEach(function(m){
           html += '<a class="msr-item" href="' + m.url + '">' +
