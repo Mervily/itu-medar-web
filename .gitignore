@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+
+# Local SQLite database & user uploads
+server/*.sqlite
+server/*.db
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Temporary debug screenshots, dumps, and automation scripts containing credentials
+/*.png
+/*.jpg
+/*.jpeg
+scholar_sample.html
+sitefinity_pages_list.json
+
+# Keep only clean, credential-free Mozaik templates & design system scripts
+scripts/*
+!scripts/mozaik_i18n_snippet.js
+!scripts/generate_clean_mozaik_pages.js
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.log

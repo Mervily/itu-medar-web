@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDAR - Full-Stack Yönetici Paneli ve Sistem Merkezi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #070e1e 0%, #0a192f 50%, #0d254c 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .hero {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 35px 30px;
+            margin-bottom: 30px;
+            border-left: 6px solid #0072bc;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(0, 114, 188, 0.25);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
+        p { color: #94a3b8; font-size: 15px; line-height: 1.6; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 24px;
+            transition: all 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+        }
+        .card h3 { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+        .card p { font-size: 13px; color: #94a3b8; line-height: 1.6; margin-bottom: 14px; }
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-blue { background: #0072bc; color: #ffffff; }
+        .btn-blue:hover { background: #0284c7; }
+        .btn-gold { background: #f59e0b; color: #ffffff; }
+        .btn-gold:hover { background: #d97706; }
+        .btn-green { background: #10b981; color: #ffffff; }
+        .btn-green:hover { background: #059669; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255,255,255,0.08);
+            color: #fbbf24;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .table-wrap {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 25px;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 12px 14px; font-size: 12px; color: #94a3b8; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <div class="badge">Full-Stack Mimari Kuruldu</div>
+        <h1>MEDAR Yönetici Paneli &amp; Sunucu Merkezi</h1>
+        <p>
+            React (Vite) + Lucide-React + Glassmorphism tasarım stili ile hazırlanan Yönetici Paneli ve Node.js (Express + SQLite + Multer) backend mimarisi başarıyla devreye alındı.
+        </p>
+    </div>
+
+    <div class="grid">
+        <div class="card" style="border-top: 4px solid #0072bc;">
+            <h3>🚀 Canlı Yönetici Paneli</h3>
+            <p><strong>Arayüz URL:</strong> <code>http://localhost:5000</code></p>
+            <p><strong>Giriş Yetkileri:</strong><br>
+               Kullanıcı: <code>admin</code> / Şifre: <code>admin123</code><br>
+               <span style="color:#64748b;font-size:12px;">(Üretim hesapları <code>.env</code> dosyasından yapılandırılır)</span>
+            </p>
+            <a href="http://localhost:5000" target="_blank" class="btn btn-blue">Paneli Aç &rarr;</a>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+            <h3>📁 SQLite &amp; Backend API</h3>
+            <p><strong>Sunucu Dosyası:</strong> <code>server/server.js</code></p>
+            <p><strong>Veritabanı:</strong> <code>server/medar_database.sqlite</code></p>
+            <p><strong>Uploads:</strong> <code>server/uploads/</code> (Resim, Video, CV PDF)</p>
+            <a href="http://localhost:5000/api/stats" target="_blank" class="btn btn-gold">API Durumunu Gör &rarr;</a>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #10b981;">
+            <h3>🌐 İTÜ Mozaik Canlı Sitesi</h3>
+            <p><strong>Mozaik Test Sitesi:</strong> <code>https://medar-mozaik12b-test.itu.edu.tr/</code></p>
+            <p>Tüm sayfalarda Bingölbalı ibaresi kaldırılmış ve responsive mobil uyumlu tasarımlar hazırlanmıştır.</p>
+            <a href="https://medar-mozaik12b-test.itu.edu.tr/" target="_blank" class="btn btn-green">Canlı Siteyi Gör &rarr;</a>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <h3 style="margin-bottom: 15px; font-size: 16px;">Yönetim Paneli Sekmeleri ve Fonksiyonları</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sekme</th>
+                    <th>Veritabanı</th>
+                    <th>Özellikler</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong style="color: #38bdf8;">1. Haber, Duyuru &amp; Etkinlik</strong></td>
+                    <td><code>posts</code> tablosu</td>
+                    <td>Duyuru, Haber, Etkinlik tür seçimi, renkli rozetler, etkinlik tarihi, konum, fotoğraf/video yükleme, silme, canlı arama</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: #fbbf24;">2. İki Dilli Projeler</strong></td>
+                    <td><code>projects</code> tablosu</td>
+                    <td>TR/EN başlık ve açıklamalar, tags çipleri, bütçe, tek tıkla Devam Ediyor/Tamamlandı toggle, başvuru rozeti, düzenleme modalı</td>
+                </tr>
+                <tr>
+                    <td><strong style="color: #34d399;">3. Başvurular &amp; CV</strong></td>
+                    <td><code>applications</code> tablosu</td>
+                    <td>Aday adı, soyadı, e-posta, üniversite, bölüm, başvurulan proje, tek tıkla CV (PDF) görüntüleme ve indirme, proje filtreleme</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
+

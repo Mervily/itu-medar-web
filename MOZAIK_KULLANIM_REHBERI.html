@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İTÜ MEDAR — Mozaik (Sitefinity) Yönetim ve Kullanım Rehberi</title>
+  <style>
+    :root {
+      --navy-dark: #001938;
+      --navy: #002855;
+      --blue: #0072bc;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --red: #dc2626;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --soft: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 18px 48px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 36px rgba(0, 25, 56, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #001938 0%, #033a75 60%, #0072bc 100%);
+      color: #ffffff;
+      padding: 34px 40px 30px;
+      border-bottom: 5px solid var(--amber);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #e2e8f0;
+      max-width: 620px;
+    }
+
+    .print-btn {
+      background: var(--amber);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .print-btn:hover { background: #d97706; color: #ffffff; }
+
+    .content {
+      padding: 30px 40px 38px;
+    }
+
+    .quick-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .quick-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .quick-card.amber { border-top-color: var(--amber); }
+    .quick-card.green { border-top-color: var(--green); }
+
+    .quick-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .quick-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .quick-val a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .quick-val a:hover { text-decoration: underline; }
+
+    .section {
+      margin-bottom: 28px;
+      break-inside: avoid;
+    }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--navy-dark);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .steps li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .steps li strong { color: var(--navy); }
+
+    .pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+    }
+
+    .pill-green { background: #dcfce7; color: #15803d; }
+    .pill-amber { background: #fef3c7; color: #b45309; }
+
+    .callout {
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .callout-info {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--blue);
+      color: #0c4a6e;
+    }
+
+    .callout-warn {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--red);
+      color: #7f1d1d;
+    }
+
+    .callout-tip {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber);
+      color: #78350f;
+    }
+
+    .callout strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .mini-box p, .mini-box li {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead tr {
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tbody tr:nth-child(even) { background: var(--soft); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .footer {
+      background: var(--soft);
+      border-top: 1px solid var(--border);
+      padding: 16px 40px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .hero, .content, .footer { padding-left: 20px; padding-right: 20px; }
+      .quick-bar, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .sheet { box-shadow: none; border: none; border-radius: 0; max-width: 100%; }
+      .print-btn { display: none !important; }
+      .hero { padding: 24px 28px; }
+      .content { padding: 22px 28px; }
+      .section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">İTÜ Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</span>
+        <h1>Mozaik (Sitefinity) Yönetim ve Kullanım Rehberi</h1>
+        <p>Web sitesi içerik güncelleme, haber/etkinlik ekleme ve çevrimiçi öğrenci/proje başvurularını görüntüleme için hızlı başlangıç kılavuzu.</p>
+      </div>
+      <button class="print-btn" onclick="window.print()">PDF Olarak Kaydet / Yazdır</button>
+    </div>
+
+    <div class="content">
+      <!-- Hızlı Erişim Kartları -->
+      <div class="quick-bar">
+        <div class="quick-card">
+          <div class="quick-label">Yönetim Paneli (Mozaik)</div>
+          <div class="quick-val">
+            Canlı: <a href="https://medar.itu.edu.tr/Sitefinity" target="_blank">medar.itu.edu.tr/Sitefinity</a><br />
+            <span style="font-size:12px;color:#64748b;font-weight:600;">Test: medar-mozaik12b-test.itu.edu.tr/Sitefinity</span>
+          </div>
+        </div>
+        <div class="quick-card amber">
+          <div class="quick-label">Yetkili Hesap</div>
+          <div class="quick-val">
+            nurcandogan@itu.edu.tr<br />
+            <span style="font-size:12px;color:#64748b;font-weight:600;">Kurumsal Sitefinity yönetici şifreniz</span>
+          </div>
+        </div>
+        <div class="quick-card green">
+          <div class="quick-label">Online Başvuru Formu</div>
+          <div class="quick-val">
+            Content → Forms → Responses<br />
+            <span style="font-size:12px;color:#64748b;font-weight:600;">Canlı Sayfa: /ekibimiz#medar-basvuru-formu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Giriş ve Çıkış -->
+      <div class="section">
+        <h2 class="sec-title"><span class="sec-num">1</span> Panele Giriş ve Güvenli Çıkış</h2>
+        <ol class="steps">
+          <li>Tarayıcıdan <span class="pill">/Sitefinity</span> adresini açın ve <strong>nurcandogan@itu.edu.tr</strong> hesabınızla giriş yapın.</li>
+          <li>Eğer <em>"User is already logged in"</em> uyarısı çıkarsa <strong>Log out the other session</strong> seçeneğine tıklayarak devam edebilirsiniz.</li>
+          <li>İşlemleriniz bittiğinde sağ üst köşedeki profil simgesine tıklayıp <strong>Logout (Çıkış)</strong> butonunu kullanın.</li>
+        </ol>
+      </div>
+
+      <!-- 2. Gelen Başvuruları Görüntüleme -->
+      <div class="section">
+        <h2 class="sec-title"><span class="sec-num">2</span> Öğrenci ve Proje Başvurularını Görüntüleme</h2>
+        <p style="margin:0 0 10px;font-size:14px;color:#475569;">
+          Öğrenciler ve araştırmacılar <strong>Ekibimiz</strong> sayfasının altındaki <em>Proje ve Araştırmacı Başvuru Formu</em> üzerinden doğrudan başvuru yapabilir ve CV (PDF/DOCX) yükleyebilir.
+        </p>
+        <ol class="steps">
+          <li>Üst menüden <span class="pill">Content</span> → <span class="pill">Forms</span> sekmesine tıklayın.</li>
+          <li>Listede <strong>MEDAR Proje ve Araştırma Başvuru Formu</strong> satırındaki <span class="pill pill-green">... responses</span> bağlantısına tıklayın.</li>
+          <li>Açılan tabloda her başvurunun <strong>Ad Soyad, E-posta, Üniversite/Bölüm, Başvuru Türü, Araştırma Alanı, Motivasyon Metni</strong> ve yüklenen <strong>CV dosyası</strong> görünür.</li>
+          <li>Bir başvurunun detayını görmek için satıra tıklayın; tüm listeyi tek seferde Excel tablosu olarak indirmek için üst araç çubuğundaki <strong>Export as Excel</strong> butonunu kullanın.</li>
+          <li>İncelediğiniz veya silmek istediğiniz (örneğin test) başvuruları solundaki kutucuğu işaretleyip <strong>Delete</strong> ile silebilirsiniz.</li>
+        </ol>
+        <div class="callout callout-info">
+          <strong>Doğrudan E-posta ile Gelen Başvurular</strong>
+          Formun hemen üzerinde ayrıca kurumsal e-posta başvuru butonu da yer alır. E-posta yoluyla başvuran adayların CV ve niyet mektupları doğrudan <strong>nurcandogan@itu.edu.tr</strong> gelen kutunuza ulaşır.
+        </div>
+      </div>
+
+      <!-- 3. Sayfa Metni Güncelleme -->
+      <div class="section">
+        <h2 class="sec-title"><span class="sec-num">3</span> Mevcut Bir Sayfada Yazı veya Bilgi Güncelleme</h2>
+        <ol class="steps">
+          <li>Üst menüden <span class="pill">Pages (Sayfalar)</span> sekmesine tıklayın ve düzenlemek istediğiniz sayfanın adına (ör. <em>Hakkımızda, Ekibimiz, Projeler, İletişim</em>) tıklayın.</li>
+          <li>Sayfa editöründe metnin bulunduğu <strong>Content Block</strong> kutusunun sağ üst köşesindeki <span class="pill">Edit</span> butonuna basın.</li>
+          <li>Açılan metin düzenleyicide istediğiniz yazıyı Word gibi değiştirin ve sol alttaki <strong>Save</strong> butonuna tıklayın.</li>
+          <li>Değişikliğin canlı sitede görünmesi için sayfanın sol üst köşesindeki yeşil <span class="pill pill-green">Publish</span> butonuna mutlaka basın.</li>
+        </ol>
+        <div class="callout callout-tip">
+          <strong>Çift Dil (TR | EN) Yapısı Hakkında</strong>
+          Canlı sitede sağ üstteki <strong>TR | EN</strong> butonu tek tıkla tüm siteyi İngilizceye çevirir. Bu nedenle <em>Content Block</em> içini <strong>Edit</strong> ile açtığınızda aynı içeriğin önce <strong>Türkçe</strong>, hemen altında <strong>İngilizce</strong> metnini göreceksiniz (canlı sitede sadece seçilen dil görünür). Bir metni güncellerken her iki dildeki karşılığını da güncellemeniz önerilir.
+        </div>
+      </div>
+
+      <!-- 4. Haber, Etkinlik, Görsel -->
+      <div class="section">
+        <h2 class="sec-title"><span class="sec-num">4</span> Yeni Haber, Etkinlik veya Fotoğraf / PDF Ekleme</h2>
+        <div class="grid-2">
+          <div class="mini-box">
+            <h3>Haber &amp; Duyuru / Etkinlik Ekleme</h3>
+            <p>1. Üst menüden <span class="pill">Content</span> → <span class="pill">News</span> (veya <span class="pill">Events</span>) açın.</p>
+            <p>2. Yeşil <strong>Create a news item / Create an event</strong> butonuna tıklayın.</p>
+            <p>3. Başlık, özet, içerik ve görsel ekleyip <strong>Publish</strong> butonuna basın.</p>
+            <p style="margin-bottom:0;"><em>İpucu:</em> Haberler otomatik olarak Anasayfa ve Haberler sayfasında görünür.</p>
+          </div>
+          <div class="mini-box">
+            <h3>Fotoğraf veya PDF Yükleme</h3>
+            <p>1. <span class="pill">Content</span> → <span class="pill">Images</span> (fotoğraf) veya <span class="pill">Documents &amp; Files</span> (PDF) bölümüne girin.</p>
+            <p>2. <strong>Upload</strong> ile dosyayı seçin ve <strong>Upload and Publish</strong> deyin.</p>
+            <p style="margin-bottom:0;">3. Ardından herhangi bir sayfadaki <em>Content Block</em> editöründe görsel/link ikonuyla sayfaya ekleyebilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Yeni Ekip Üyesi veya Makale Ekleme -->
+      <div class="section">
+        <h2 class="sec-title"><span class="sec-num">5</span> Yeni Makale veya Ekip Üyesi Ekleme</h2>
+        <ol class="steps">
+          <li><strong>Hızlı yöntem (kodsuz):</strong> İlgili sayfayı (<code>/ekibimiz</code> veya <code>/yayinlar/makaleler</code>) açın, sağ panelden sayfaya yeni bir <strong>Content Block</strong> sürükleyin, yeni ekip üyesini veya makaleyi yazıp <strong>Save → Publish</strong> yapın.</li>
+          <li><strong>Kart tasarımını koruyarak ekleme:</strong> Mevcut <em>Content Block</em> içinde <strong>Edit</strong> → sağ alt köşeden <strong>HTML</strong> görünümüne geçip mevcut bir kart bloğunu (<code>&lt;div class="mdr-card..."&gt;...&lt;/div&gt;</code>) kopyalayıp altına yapıştırarak yalnızca metinleri değiştirip <strong>Save → Publish</strong> yapabilirsiniz.</li>
+        </ol>
+      </div>
+
+      <!-- 6. Altın Kurallar -->
+      <div class="section">
+        <h2 class="sec-title"><span class="sec-num">6</span> Sitenin Bozulmaması İçin Dikkat Edilmesi Gerekenler</h2>
+        <div class="callout callout-warn">
+          <strong>KRİTİK: Sayfalardaki "Java Script" Kutusunu Silmeyin!</strong>
+          Her sayfanın içinde bulunan <strong>Java Script</strong> widget'ı; sağ üstteki <strong>TR | EN dil değiştiriciyi</strong>, tüm kart ve ızgara tasarımlarını, <strong>site içi arama çubuğunu</strong>, harita hizalamasını, e-posta penceresini ve başvuru formunun görünümünü çalıştırır. İçerik düzenlerken yalnızca <strong>Content Block</strong> kutularına dokunmanız yeterlidir.
+        </div>
+        <div class="callout callout-info" style="margin-top:10px;">
+          <strong>Değişiklik Canlı Sitede Hemen Görünmezse</strong>
+          Yayınladıktan (<strong>Publish</strong>) sonra tarayıcı eski önbelleği gösterebilir. Canlı site açıkken klavyeden <span class="pill">Ctrl + F5</span> (Mac: <span class="pill">Cmd + Shift + R</span>) yapmanız yeterlidir.
+        </div>
+      </div>
+
+      <!-- 7. Sayfa Haritası -->
+      <div class="section" style="margin-bottom:0;">
+        <h2 class="sec-title"><span class="sec-num">7</span> İTÜ MEDAR Sayfa Haritası (Hızlı Referans)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">Sayfa</th>
+              <th style="width:32%;">URL Adresi</th>
+              <th>İçerik Özeti</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Anasayfa</td><td><code>/anasayfa</code></td><td>Ana tanıtım, hızlı erişim, 3 araştırma sütunu, yönetim özeti</td></tr>
+            <tr><td>Hakkımızda / Misyon &amp; Vizyon</td><td><code>/hakkimizda/misyon-ve-vizyon</code></td><td>30903 sayılı yönetmelik, misyon, vizyon, merkez profili</td></tr>
+            <tr><td>Tarihçe</td><td><code>/hakkimizda/tarihce</code></td><td>2012'den günümüze gelişim ve kuruluş kilometre taşları</td></tr>
+            <tr><td>Organizasyon Şeması</td><td><code>/hakkimizda/organizasyon-semasi</code></td><td>Müdür, Müdür Yardımcıları, Yönetim &amp; Danışma Kurulları</td></tr>
+            <tr><td>Çalışma Alanları / Laboratuvarlar / Cihazlar</td><td><code>/arastirma-ve-altyapi/...</code></td><td>Araştırma alanları, laboratuvarlar, test süreci ve cihaz envanteri</td></tr>
+            <tr><td>Projeler (Devam Eden &amp; Tamamlanan)</td><td><code>/projeler/...</code></td><td>TÜBİTAK 1001/1002, İTÜ BAP, Horizon Europe projeleri</td></tr>
+            <tr><td>Yayınlar (Makaleler &amp; Çıktılar)</td><td><code>/yayinlar/makaleler</code></td><td>3 yöneticinin SCI/SCI-E makaleleri (araştırmacı filtrelemeli)</td></tr>
+            <tr><td>Ekibimiz &amp; Online Başvuru</td><td><code>/ekibimiz</code></td><td>3 yönetici profili, açık pozisyonlar, burslar ve <strong>Online Başvuru Formu</strong></td></tr>
+            <tr><td>Haberler &amp; Etkinlikler</td><td><code>/haberler</code> · <code>/etkinlikler</code></td><td>Araştırmacı çağrıları, duyurular, çalıştay ve seminerler</td></tr>
+            <tr><td>İletişim &amp; KVKK</td><td><code>/iletisim</code></td><td>Ayazağa adresi, yönetim e-postaları, harita ve 6698 KVKK metni</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><strong>İTÜ MEDAR</strong> — Tıbbi Cihazlar Uygulama ve Araştırma Merkezi</span>
+      <span>Mozaik (Sitefinity 12.2) Teslim ve Kullanım Rehberi</span>
+    </div>
+  </div>
+</body>
+</html>
+
