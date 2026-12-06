@@ -268,6 +268,43 @@ const MEDAR_CSS = `
 [data-sf-role="form-container"] [data-sf-role="error-message"]{color:#dc2626;font-size:12.5px;font-weight:600;margin-top:5px;display:block;}
 @media(max-width:767px){[data-sf-role="form-container"]{padding:20px 18px;}[data-sf-role="form-container"] [data-sf-role="fields-container"]{grid-template-columns:1fr;gap:14px;}[data-sf-role="form-container"] button[type="submit"],[data-sf-role="form-container"] input[type="submit"]{width:100%;}}
 
+/* Dynamic MEDAR Homepage Announcement & Showcase Slider */
+#medar-hero-slider{position:relative;width:100%;height:640px;margin-top:-20px;overflow:hidden;background:#001938;font-family:'Source Sans Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#ffffff;user-select:none;}
+#medar-hero-slider *{box-sizing:border-box;}
+.mhs-slides{position:relative;width:100%;height:100%;}
+.mhs-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 0.65s ease,transform 0.75s ease;transform:scale(1.025);background-size:cover;background-position:center right;display:flex;align-items:center;}
+.mhs-slide.is-active{opacity:1;visibility:visible;transform:scale(1);z-index:2;}
+.mhs-slide::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,25,56,0.78) 0%,rgba(0,25,56,0.16) 24%,rgba(0,25,56,0.08) 72%,rgba(0,25,56,0.88) 100%),linear-gradient(90deg,rgba(0,25,56,0.92) 0%,rgba(0,25,56,0.72) 48%,rgba(0,25,56,0.16) 100%);z-index:1;}
+.mhs-slide--dark::before{background:linear-gradient(180deg,rgba(0,25,56,0.75) 0%,rgba(0,25,56,0.08) 24%,rgba(0,25,56,0.05) 75%,rgba(0,25,56,0.88) 100%),linear-gradient(90deg,rgba(0,25,56,0.9) 0%,rgba(0,25,56,0.52) 52%,rgba(0,25,56,0.08) 100%);}
+.mhs-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:74px 68px 86px;}
+.mhs-content{max-width:650px;}
+.mhs-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.52);color:#fbbf24;padding:5px 14px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:0.9px;text-transform:uppercase;margin-bottom:16px;backdrop-filter:blur(4px);}
+.mhs-badge-dot{width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px #f59e0b;}
+.mhs-title{font-size:38px;font-weight:800;color:#ffffff !important;margin:0 0 14px;line-height:1.2;letter-spacing:-0.015em;text-shadow:0 2px 14px rgba(0,25,56,0.45);}
+.mhs-desc{font-size:16px;color:#e2e8f0;line-height:1.65;margin:0 0 18px;max-width:590px;}
+.mhs-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.mhs-chip{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:#f8fafc;font-size:12px;font-weight:600;padding:4px 11px;border-radius:6px;backdrop-filter:blur(4px);}
+.mhs-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.mhs-cta{display:inline-flex;align-items:center;gap:8px;background:#f59e0b;color:#001938 !important;border:1px solid #f59e0b;border-radius:8px;padding:12px 24px;font-size:14.5px;font-weight:800;text-decoration:none !important;box-shadow:0 8px 22px rgba(245,158,11,0.28);transition:all 0.16s ease;}
+.mhs-cta:hover{background:#d97706;border-color:#d97706;color:#ffffff !important;transform:translateY(-2px);}
+.mhs-cta-sec{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);color:#ffffff !important;border:1px solid rgba(255,255,255,0.38);border-radius:8px;padding:12px 20px;font-size:14px;font-weight:700;text-decoration:none !important;backdrop-filter:blur(4px);transition:all 0.16s ease;}
+.mhs-cta-sec:hover{background:rgba(255,255,255,0.24);border-color:#ffffff;}
+.mhs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:44px;border-radius:50%;background:rgba(0,25,56,0.52);border:1px solid rgba(255,255,255,0.28);color:#ffffff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);transition:all 0.16s ease;padding:0 0 2px;}
+.mhs-arrow:hover{background:#f59e0b;color:#001938;border-color:#f59e0b;}
+.mhs-arrow--prev{left:18px;}
+.mhs-arrow--next{right:18px;}
+.mhs-nav-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(180deg,rgba(0,25,56,0) 0%,rgba(0,25,56,0.88) 100%);padding:12px 0 18px;}
+.mhs-nav-inner{max-width:1200px;margin:0 auto;padding:0 68px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.mhs-tab{position:relative;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:10px 14px;text-align:left;cursor:pointer;color:#cbd5e1;font-size:12.5px;font-weight:700;overflow:hidden;transition:all 0.18s ease;backdrop-filter:blur(4px);}
+.mhs-tab:hover{background:rgba(255,255,255,0.16);color:#ffffff;}
+.mhs-tab.is-active{background:rgba(0,25,56,0.78);border-color:rgba(251,191,36,0.65);color:#ffffff;}
+.mhs-tab-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#f59e0b;}
+.mhs-tab.is-active .mhs-tab-bar{animation:mhsProg 6s linear forwards;}
+#medar-hero-slider.is-paused .mhs-tab.is-active .mhs-tab-bar{animation-play-state:paused;}
+@keyframes mhsProg{from{width:0%;}to{width:100%;}}
+@media(max-width:991px){#medar-hero-slider{height:580px;}.mhs-inner{padding:86px 28px 92px;}.mhs-title{font-size:29px;}.mhs-nav-inner{padding:0 28px;gap:8px;}.mhs-tab{padding:8px 10px;font-size:11.5px;}.mhs-arrow{display:none;}}
+@media(max-width:767px){#medar-hero-slider{height:560px;margin-top:0;}.mhs-inner{padding:76px 18px 86px;}.mhs-badge{font-size:10.5px;padding:4px 10px;margin-bottom:10px;}.mhs-title{font-size:23px;margin-bottom:10px;}.mhs-desc{font-size:13.5px;margin-bottom:14px;}.mhs-chips{gap:6px;margin-bottom:18px;}.mhs-chip{font-size:11px;padding:3px 8px;}.mhs-cta,.mhs-cta-sec{padding:10px 16px;font-size:13px;}.mhs-nav-inner{padding:0 16px;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}.mhs-tab{padding:8px 6px;font-size:10.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}}
+
 /* Responsive */
 @media(max-width:991px){
   .mdr-hero--split,.mdr-grid-3,.mdr-grid-bio{grid-template-columns:1fr;}
@@ -703,8 +740,198 @@ const I18N_CODE = `(function(){
     applyLang(getLang());
   }
 
+  function initHomeHeroSlider(){
+    var oldSlider = document.querySelector('.slider.owl-carousel, .slider');
+    if (!oldSlider || document.getElementById('medar-hero-slider')) return;
+    var pathName = (window.location.pathname || '/').toLowerCase();
+    if (pathName !== '/' && pathName.indexOf('/anasayfa') === -1) return;
+
+    var SLIDES = [
+      {
+        img: '/images/librariesprovider191/default-album/itu-giris-slider.jpg',
+        dark: false,
+        badgeTr: 'İSTANBUL TEKNİK ÜNİVERSİTESİ • UYG-AR MERKEZİ',
+        badgeEn: 'ISTANBUL TECHNICAL UNIVERSITY • RESEARCH CENTER',
+        titleTr: 'Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)',
+        titleEn: 'Medical Devices Application and Research Center (MEDAR)',
+        descTr: 'Manyetik Parçacık Görüntüleme (MPI), yüksek duyarlıklı biyosensörler, yapay zekâ destekli medikal sinyal işleme ve fonksiyonel biyomalzemelerde disiplinlerarası Ar-Ge.',
+        descEn: 'Interdisciplinary R&D in Magnetic Particle Imaging (MPI), high-sensitivity biosensors, AI-powered medical signal processing, and functional biomaterials.',
+        chipsTr: ['Medikal Cihaz & MPI', 'Biyosensörler', 'Yapay Zekâ', '30903 Yönetmelik'],
+        chipsEn: ['Medical Devices & MPI', 'Biosensors', 'AI & Signal Processing', 'Est. 2019'],
+        ctaTr: 'Araştırma Alanlarını İncele →',
+        ctaEn: 'Explore Research Areas →',
+        ctaUrl: '/arastirma-ve-altyapi/calisma-alanlari',
+        secTr: 'Merkez Hakkında',
+        secEn: 'About Center',
+        secUrl: '/hakkimizda/misyon-ve-vizyon',
+        tabTr: '01 · İTÜ MEDAR',
+        tabEn: '01 · ITU MEDAR'
+      },
+      {
+        img: '/images/librariesprovider191/default-album/medar-slide-researchers.jpg',
+        dark: true,
+        badgeTr: 'AÇIK ÇAĞRI • TÜBİTAK 1001 & HORIZON EUROPE',
+        badgeEn: 'OPEN CALL • TÜBİTAK 1001 & HORIZON EUROPE',
+        titleTr: 'Doktora (Ph.D.) ve Post-Doc Araştırmacı Başvuruları Başladı',
+        titleEn: 'Call for Ph.D. & Postdoctoral Researchers Now Open',
+        descTr: 'MPI tarayıcı donanımı, nanoplasmonik ve elektrokimyasal biyosensörler ile teranostik biyomalzeme projelerimizde görev alacak yüksek motivasyonlu araştırmacılar arıyoruz.',
+        descEn: 'Join our interdisciplinary projects on MPI scanner hardware, nanoplasmonic & electrochemical biosensors, and theranostic biomaterials.',
+        chipsTr: ['Doktora (Ph.D.)', 'Doktora Sonrası (Post-Doc)', 'MSCA & TÜBİTAK Bursları', 'Çevrimiçi Başvuru'],
+        chipsEn: ['Ph.D. Positions', 'Post-Doc Fellowships', 'MSCA & TÜBİTAK Grants', 'Online Application'],
+        ctaTr: 'Başvuru İçin Tıklayınız →',
+        ctaEn: 'Click Here to Apply →',
+        ctaUrl: '/ekibimiz#medar-basvuru-formu',
+        secTr: 'Açık Pozisyonlar & Ekip',
+        secEn: 'Open Positions & Team',
+        secUrl: '/ekibimiz',
+        tabTr: '02 · Araştırmacı Çağrısı',
+        tabEn: '02 · Researcher Call'
+      },
+      {
+        img: '/images/librariesprovider191/default-album/medar-slide-mpi.jpg',
+        dark: true,
+        badgeTr: 'AR-GE PROJELERİ VE ALTYAPI',
+        badgeEn: 'R&D PROJECTS & INFRASTRUCTURE',
+        titleTr: 'Özgün MPI Relaxometre, Biyosensör ve Laboratuvar Altyapımız',
+        titleEn: 'Original MPI Relaxometer, Biosensor & Laboratory Infrastructure',
+        descTr: 'TÜBİTAK 1001/1002, İTÜ BAP ve uluslararası iş birlikleriyle geliştirilen özgün tıbbi görüntüleme donanımları, karakterizasyon testleri ve danışmanlık hizmetleri.',
+        descEn: 'Original medical imaging hardware, nanoparticle characterization, and industry consultancy supported by TÜBİTAK, ITU BAP, and international grants.',
+        chipsTr: ['TÜBİTAK 1001 & 1002', 'İTÜ BAP', 'Cihaz Envanteri', 'Test & Danışmanlık'],
+        chipsEn: ['TÜBİTAK 1001 & 1002', 'ITU BAP', 'Equipment Inventory', 'Testing & Consultancy'],
+        ctaTr: 'Projeleri İncelemek İçin Tıklayınız →',
+        ctaEn: 'Explore Ongoing Projects →',
+        ctaUrl: '/projeler/devam-eden-projeler',
+        secTr: 'Laboratuvarlar & Cihazlar',
+        secEn: 'Labs & Equipment',
+        secUrl: '/arastirma-ve-altyapi/laboratuvarlar',
+        tabTr: '03 · Projeler & Altyapı',
+        tabEn: '03 · Projects & Labs'
+      },
+      {
+        img: '/images/librariesprovider191/default-album/medar-slide-publications.jpg',
+        dark: true,
+        badgeTr: 'BİLİMSEL YAYINLAR VE ÇIKTILAR',
+        badgeEn: 'SCIENTIFIC PUBLICATIONS & OUTPUTS',
+        titleTr: 'Yönetim Ekibimizin Seçilmiş SCI / SCI-E Makaleleri ve Çıktıları',
+        titleEn: 'Selected Peer-Reviewed SCI / SCI-E Articles & Research Outputs',
+        descTr: 'ACS Omega, IEEE Access, Carbon, FlatChem ve Journal of Magnetism and Magnetic Materials dergilerinde yayımlanan güncel uluslararası çalışmalarımız.',
+        descEn: 'Recent peer-reviewed articles published in ACS Omega, IEEE Access, Carbon, FlatChem, and Journal of Magnetism and Magnetic Materials.',
+        chipsTr: ['Prof. Dr. Nurcan Doğan', 'Doç. Dr. Abdulhalim Kılıç', 'Prof. Dr. Aytekin Uzunoğlu'],
+        chipsEn: ['Prof. Dr. Nurcan Doğan', 'Assoc. Prof. Abdulhalim Kılıç', 'Prof. Dr. Aytekin Uzunoğlu'],
+        ctaTr: 'Yayınları İncelemek İçin Tıklayınız →',
+        ctaEn: 'View Publications →',
+        ctaUrl: '/yayinlar/makaleler',
+        secTr: 'Raporlar & Çıktılar',
+        secEn: 'Reports & Outputs',
+        secUrl: '/yayinlar/kitaplar-raporlar',
+        tabTr: '04 · Bilimsel Yayınlar',
+        tabEn: '04 · Publications'
+      }
+    ];
+
+    var root = document.createElement('section');
+    root.id = 'medar-hero-slider';
+    root.setAttribute('aria-label', 'İTÜ MEDAR Öne Çıkan Duyurular ve Projeler');
+
+    var slidesHtml = '<div class="mhs-slides">';
+    var tabsHtml = '';
+    SLIDES.forEach(function(s, i){
+      var chipsTrHtml = s.chipsTr.map(function(c){ return '<span class="mhs-chip">' + c + '</span>'; }).join('');
+      var chipsEnHtml = s.chipsEn.map(function(c){ return '<span class="mhs-chip">' + c + '</span>'; }).join('');
+      slidesHtml +=
+        '<div class="mhs-slide' + (s.dark ? ' mhs-slide--dark' : '') + (i === 0 ? ' is-active' : '') + '" data-slide="' + i + '" style="background-image:url(' + s.img + ');">' +
+          '<div class="mhs-inner">' +
+            '<div class="mhs-content medar-tr">' +
+              '<span class="mhs-badge"><span class="mhs-badge-dot"></span>' + s.badgeTr + '</span>' +
+              '<h1 class="mhs-title">' + s.titleTr + '</h1>' +
+              '<p class="mhs-desc">' + s.descTr + '</p>' +
+              '<div class="mhs-chips">' + chipsTrHtml + '</div>' +
+              '<div class="mhs-actions">' +
+                '<a href="' + s.ctaUrl + '" class="mhs-cta">' + s.ctaTr + '</a>' +
+                '<a href="' + s.secUrl + '" class="mhs-cta-sec">' + s.secTr + '</a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="mhs-content medar-en" style="display:none;">' +
+              '<span class="mhs-badge"><span class="mhs-badge-dot"></span>' + s.badgeEn + '</span>' +
+              '<h1 class="mhs-title">' + s.titleEn + '</h1>' +
+              '<p class="mhs-desc">' + s.descEn + '</p>' +
+              '<div class="mhs-chips">' + chipsEnHtml + '</div>' +
+              '<div class="mhs-actions">' +
+                '<a href="' + s.ctaUrl + '" class="mhs-cta">' + s.ctaEn + '</a>' +
+                '<a href="' + s.secUrl + '" class="mhs-cta-sec">' + s.secEn + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      tabsHtml +=
+        '<button type="button" class="mhs-tab' + (i === 0 ? ' is-active' : '') + '" data-goto="' + i + '">' +
+          '<span class="medar-tr">' + s.tabTr + '</span>' +
+          '<span class="medar-en" style="display:none;">' + s.tabEn + '</span>' +
+          '<span class="mhs-tab-bar"></span>' +
+        '</button>';
+    });
+    slidesHtml += '</div>';
+
+    root.innerHTML =
+      slidesHtml +
+      '<button type="button" class="mhs-arrow mhs-arrow--prev" aria-label="Önceki slayt">&#8249;</button>' +
+      '<button type="button" class="mhs-arrow mhs-arrow--next" aria-label="Sonraki slayt">&#8250;</button>' +
+      '<div class="mhs-nav-bar"><div class="mhs-nav-inner">' + tabsHtml + '</div></div>';
+
+    oldSlider.style.display = 'none';
+    oldSlider.parentNode.insertBefore(root, oldSlider);
+
+    var cur = 0;
+    var timer = null;
+    var slideEls = root.querySelectorAll('.mhs-slide');
+    var tabEls = root.querySelectorAll('.mhs-tab');
+
+    function goTo(idx){
+      cur = (idx + SLIDES.length) % SLIDES.length;
+      for (var k = 0; k < slideEls.length; k++) {
+        slideEls[k].classList.toggle('is-active', k === cur);
+        tabEls[k].classList.remove('is-active');
+        void tabEls[k].offsetWidth;
+        if (k === cur) tabEls[k].classList.add('is-active');
+      }
+    }
+
+    function startTimer(){
+      stopTimer();
+      timer = setInterval(function(){ goTo(cur + 1); }, 6000);
+    }
+    function stopTimer(){
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    root.querySelector('.mhs-arrow--prev').addEventListener('click', function(){ goTo(cur - 1); startTimer(); });
+    root.querySelector('.mhs-arrow--next').addEventListener('click', function(){ goTo(cur + 1); startTimer(); });
+    Array.prototype.forEach.call(tabEls, function(t){
+      t.addEventListener('click', function(){
+        goTo(parseInt(t.getAttribute('data-goto'), 10) || 0);
+        startTimer();
+      });
+    });
+
+    root.addEventListener('mouseenter', function(){ root.classList.add('is-paused'); stopTimer(); });
+    root.addEventListener('mouseleave', function(){ root.classList.remove('is-paused'); startTimer(); });
+
+    var touchX = null;
+    root.addEventListener('touchstart', function(ev){ if (ev.touches && ev.touches[0]) touchX = ev.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function(ev){
+      if (touchX === null || !ev.changedTouches || !ev.changedTouches[0]) return;
+      var dx = ev.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 45) { goTo(dx < 0 ? cur + 1 : cur - 1); startTimer(); }
+    }, { passive: true });
+
+    applyLang(getLang());
+    startTimer();
+  }
+
   window.setMedarLang = applyLang;
-  function init(){ injectDesignSystem(); injectToggle(); enhanceSitefinityForms(); applyLang(getLang()); bindMailLinks(); bindPubFilters(); bindSiteSearch(); }
+  function init(){ injectDesignSystem(); injectToggle(); initHomeHeroSlider(); enhanceSitefinityForms(); applyLang(getLang()); bindMailLinks(); bindPubFilters(); bindSiteSearch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();`;
 
