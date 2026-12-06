@@ -184,7 +184,13 @@ const MEDAR_CSS = `
 .mdr-step h3{font-size:14px;font-weight:700;color:#002855;margin:0 0 6px;}
 .mdr-step p{font-size:12.5px;color:#475569;margin:0;line-height:1.55;}
 
-/* Contact Shell */
+/* Contact Shell & Mozaik Contact Page Full-Width Fix */
+.contact{position:relative !important;top:auto !important;width:100% !important;min-height:auto !important;height:auto !important;padding:118px 0 48px !important;background:#f8fafc !important;}
+.contact .container{width:100% !important;max-width:1240px !important;padding-left:20px !important;padding-right:20px !important;margin:0 auto !important;}
+.contact .row{margin-left:0 !important;margin-right:0 !important;}
+.contact [class*="col-"]{width:100% !important;margin-left:0 !important;float:none !important;padding:0 !important;}
+.contact .contact__info{position:relative !important;top:auto !important;left:auto !important;right:auto !important;width:100% !important;max-width:100% !important;background:transparent !important;box-shadow:none !important;padding:0 !important;margin:0 !important;}
+@media(max-width:767px){.contact{padding:88px 0 36px !important;}}
 .mdr-contact-shell{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 12px 32px rgba(0,25,56,0.12);overflow:hidden;margin:10px auto;}
 .mdr-contact-head{background:linear-gradient(135deg,#001938 0%,#033a75 55%,#0072bc 100%);color:#ffffff;padding:28px 30px;border-bottom:4px solid #f59e0b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
 .mdr-contact-head h1{font-size:25px;font-weight:800;color:#ffffff !important;margin:0 0 6px;line-height:1.25;}
