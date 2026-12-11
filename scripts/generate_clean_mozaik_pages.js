@@ -31,17 +31,17 @@ const p01_tr = `
     <div>
       <div class="mdr-eyebrow">İstanbul Teknik Üniversitesi &bull; Uygulama ve Araştırma Merkezi (Uyg-Ar)</div>
       <h1>İTÜ Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</h1>
-      <p>29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete'de yayımlanan yönetmelikle kurulan <strong>İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</strong>, bünyesindeki <strong>NurCanLab</strong> araştırma ekosistemiyle birlikte yeni nesil tıbbi cihazlar, Manyetik Parçacık Görüntüleme (MPI), biyosensörler, yapay zekâ destekli sinyal işleme ve fonksiyonel biyomalzemeler geliştirmektedir.</p>
+      <p>29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete'de yayımlanan yönetmelikle kurulan <strong>İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</strong>, İTÜ'nün temel bilim ve mühendislik birikimini bir araya getirerek yeni nesil tıbbi cihazlar, Manyetik Parçacık Görüntüleme (MPI), biyosensörler, yapay zekâ destekli sinyal işleme ve fonksiyonel biyomalzemeler geliştirmektedir.</p>
       <div class="mdr-hero-actions">
-        <a href="/ekibimiz" class="mdr-btn mdr-btn--amber">Yönetim, Ekip ve Başvuru &rarr;</a>
+        <a href="/ekibimiz#medar-basvuru-formu" class="mdr-btn mdr-btn--amber">Online Başvuru ve Ekibimiz &rarr;</a>
         <a href="/arastirma-ve-altyapi/calisma-alanlari" class="mdr-btn mdr-btn--ghost">Araştırma Alanları &rarr;</a>
       </div>
     </div>
     <div class="mdr-director-box">
-      <div class="mdr-dir-role">Merkez Müdürü</div>
-      <h2>Prof. Dr. Nurcan DOĞAN</h2>
-      <p>İTÜ Fen-Edebiyat Fakültesi, Fizik Mühendisliği Bölümü Öğretim Üyesi<span class="mdr-dir-sub">Eski Araştırmacı: UC Berkeley &amp; LBNL</span></p>
-      <a href="/hakkimizda/misyon-ve-vizyon">Merkez Hakkında ve Biyografi &rarr;</a>
+      <div class="mdr-dir-role">Kurumsal Statü &bull; İTÜ Uyg-Ar</div>
+      <h2>Resmî Uygulama ve Araştırma Merkezi</h2>
+      <p>29 Eylül 2019 &bull; 30903 Sayılı Resmî Gazete<span class="mdr-dir-sub">İTÜ Ayazağa Yerleşkesi &bull; 3 Disiplinlerarası Araştırma Birimi</span></p>
+      <a href="/hakkimizda/misyon-ve-vizyon">Misyon, Vizyon ve Yönetmelik &rarr;</a>
     </div>
   </div>
 
@@ -182,17 +182,17 @@ const p01_en = `
     <div>
       <div class="mdr-eyebrow">Istanbul Technical University &bull; Application and Research Center (Uyg-Ar)</div>
       <h1>ITU Medical Devices Application and Research Center (MEDAR)</h1>
-      <p>Established under the Regulation published in Official Gazette No. 30903 (September 29, 2019), <strong>Istanbul Technical University Medical Devices Application and Research Center (MEDAR)</strong> and its multidisciplinary <strong>NurCanLab</strong> ecosystem develop next-generation medical devices, Magnetic Particle Imaging (MPI) scanners, biosensors, AI-assisted signal processing, and functional biomaterials.</p>
+      <p>Established under the Regulation published in Official Gazette No. 30903 (September 29, 2019), <strong>Istanbul Technical University Medical Devices Application and Research Center (MEDAR)</strong> brings together ITU's fundamental science and engineering expertise to develop next-generation medical devices, Magnetic Particle Imaging (MPI) scanners, biosensors, AI-assisted signal processing, and functional biomaterials.</p>
       <div class="mdr-hero-actions">
-        <a href="/ekibimiz" class="mdr-btn mdr-btn--amber">Governance, Team &amp; Applications &rarr;</a>
+        <a href="/ekibimiz#medar-basvuru-formu" class="mdr-btn mdr-btn--amber">Online Application &amp; Team &rarr;</a>
         <a href="/arastirma-ve-altyapi/calisma-alanlari" class="mdr-btn mdr-btn--ghost">Research Areas &rarr;</a>
       </div>
     </div>
     <div class="mdr-director-box">
-      <div class="mdr-dir-role">Center Director</div>
-      <h2>Prof. Dr. Nurcan DOĞAN</h2>
-      <p>Faculty of Science and Letters, Department of Physics Engineering, ITU<span class="mdr-dir-sub">Former Researcher: UC Berkeley &amp; LBNL</span></p>
-      <a href="/hakkimizda/misyon-ve-vizyon">About Center &amp; Biography &rarr;</a>
+      <div class="mdr-dir-role">Institutional Status &bull; ITU Uyg-Ar</div>
+      <h2>Official Application &amp; Research Center</h2>
+      <p>Established Sept 29, 2019 &bull; Official Gazette No. 30903<span class="mdr-dir-sub">ITU Ayazağa Campus &bull; 3 Multidisciplinary Research Units</span></p>
+      <a href="/hakkimizda/misyon-ve-vizyon">Mission, Vision &amp; Regulation &rarr;</a>
     </div>
   </div>
 
@@ -339,7 +339,7 @@ const p02_tr = `
       <h2 style="margin:0;">Kurumsal Tanıtım ve Merkez Türü</h2>
       <span class="mdr-tag mdr-tag--green">Uygulama ve Araştırma Merkezi (Uyg-Ar)</span>
     </div>
-    <p><strong>İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</strong>, 29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete'de yayımlanan yönetmelik uyarınca İstanbul Teknik Üniversitesi Rektörlüğü'ne bağlı olarak faaliyet gösteren resmî bir <strong>Uygulama ve Araştırma Merkezi (Uyg-Ar)</strong>'dir. Merkez Müdürü <strong>Prof. Dr. Nurcan DOĞAN</strong> yönetiminde ve bünyesindeki <strong>NurCanLab</strong> araştırma ekosistemiyle birlikte yeni nesil tıbbi cihazlar, Manyetik Parçacık Görüntüleme (MPI), biyosensörler, ileri sinyal işleme, yapay zekâ ve teranostik biyomalzemeler alanında multidisipliner çalışmalar yürütmektedir.</p>
+    <p><strong>İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</strong>, 29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete'de yayımlanan yönetmelik uyarınca İstanbul Teknik Üniversitesi Rektörlüğü'ne bağlı olarak faaliyet gösteren resmî bir <strong>Uygulama ve Araştırma Merkezi (Uyg-Ar)</strong>'dir. İTÜ'nün temel bilim ve mühendislik fakültelerindeki akademik birikimi ortak bir kurumsal çatı altında toplayarak; yeni nesil tıbbi cihazlar, Manyetik Parçacık Görüntüleme (MPI), biyosensörler, ileri sinyal işleme, yapay zekâ ve teranostik biyomalzemeler alanında disiplinlerarası Ar-Ge çalışmaları yürütmektedir.</p>
   </div>
 
   <div class="mdr-grid-2">
@@ -381,34 +381,33 @@ const p02_tr = `
   <div class="mdr-card mdr-card--flat mdr-top-navy">
     <div class="mdr-grid-bio">
       <div>
-        <span class="mdr-kicker">Merkez Müdürü</span>
-        <h2 style="font-size:22px;margin-bottom:4px;">Prof. Dr. Nurcan DOĞAN</h2>
-        <div class="mdr-sub">İTÜ Fen-Edebiyat Fakültesi, Fizik Mühendisliği Bölümü Öğretim Üyesi</div>
-        <p>Prof. Dr. Nurcan Doğan, İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR) Müdürü ve İTÜ Fen-Edebiyat Fakültesi Fizik Mühendisliği Bölümü profesörüdür. Doktora derecesini Gebze Teknik Üniversitesi Fizik Bölümü'nde tamamlamış, doktora sonrası çalışmalarını <strong>University of California, Berkeley</strong> ve <strong>Lawrence Berkeley National Laboratory (LBNL)</strong> bünyesinde yürütmüştür.</p>
-        <p>Araştırmaları; <strong>Manyetik Parçacık Görüntüleme (MPI) sistemleri ve tarayıcıları</strong>, MPI Relaxometre tasarımı, manyetik nanoparçacıklar (SPION), kuantum optik, biyomedikal sensörler ve yapay zekâ destekli tanı sistemleri üzerinde yoğunlaşmaktadır.</p>
+        <span class="mdr-kicker">Kurumsal Yapılanma ve İş Birliği</span>
+        <h2 style="font-size:21px;margin-bottom:8px;">Disiplinlerarası Araştırma Ekosistemi</h2>
+        <p>İTÜ MEDAR; Fizik Mühendisliği, Moleküler Biyoloji ve Genetik, Metalurji ve Malzeme Mühendisliği, Elektrik-Elektronik ve Bilgisayar Mühendisliği gibi farklı disiplinlerden araştırmacıları tek çatı altında buluşturarak tıbbi cihaz teknolojilerinde temel araştırmadan prototiplemeye uzanan bütüncül bir Ar-Ge süreci yürütmektedir.</p>
+        <p>Merkezimiz; TÜBİTAK, İTÜ BAP, Horizon Europe ve sanayi destekli projelerle ulusal sağlık teknolojileri ekosistemine katkı sunmakta, lisansüstü ve doktora sonrası araştırmacılara uygulama ortamı sağlamaktadır.</p>
         <div class="mdr-btn-row">
-          <a href="mailto:nurcandogan@itu.edu.tr" class="mdr-btn mdr-btn--navy">nurcandogan@itu.edu.tr</a>
-          <a href="https://akademi.itu.edu.tr/nurcandogan" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">İTÜ Akademik Profil &rarr;</a>
-          <a href="https://scholar.google.com/citations?user=8-Yl4vEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">Google Scholar &rarr;</a>
+          <a href="/hakkimizda/organizasyon-semasi" class="mdr-btn mdr-btn--navy">Organizasyon Şeması &rarr;</a>
+          <a href="/ekibimiz" class="mdr-btn mdr-btn--outline">Yönetim ve Ekibimiz &rarr;</a>
+          <a href="/arastirma-ve-altyapi/laboratuvarlar" class="mdr-btn mdr-btn--outline">Laboratuvar Altyapısı &rarr;</a>
         </div>
       </div>
       <div class="mdr-career-col">
-        <span class="mdr-kicker mdr-kicker--navy">Akademik Kariyer Özeti</span>
+        <span class="mdr-kicker mdr-kicker--navy">Stratejik Odak Başlıkları</span>
         <div class="mdr-career-item">
-          <div class="mdr-career-date">2023 – Günümüz</div>
-          <div class="mdr-career-role"><strong>Profesör ve Merkez Müdürü</strong><br>İTÜ Fizik Mühendisliği / MEDAR</div>
+          <div class="mdr-career-date">01 &bull; Medikal Cihaz ve Görüntüleme</div>
+          <div class="mdr-career-role">Özgün MPI tarayıcı/relaxometre donanımları ve taşınabilir tanı sistemleri</div>
         </div>
         <div class="mdr-career-item c-amber">
-          <div class="mdr-career-date">Doktora Sonrası Araştırma</div>
-          <div class="mdr-career-role"><strong>Postdoctoral Researcher</strong><br>UC Berkeley &amp; LBNL, ABD</div>
+          <div class="mdr-career-date">02 &bull; Biyosensör ve Nanobiyoteknoloji</div>
+          <div class="mdr-career-role">Nanoplasmonik, elektrokimyasal ve esnek biyosensör platformları</div>
         </div>
         <div class="mdr-career-item c-green">
-          <div class="mdr-career-date">2012 – 2023</div>
-          <div class="mdr-career-role"><strong>Doçent / Dr. Öğr. Üyesi</strong><br>Gebze Teknik Üniversitesi</div>
+          <div class="mdr-career-date">03 &bull; Sinyal İşleme ve Yapay Zekâ</div>
+          <div class="mdr-career-role">Biyomedikal görüntü rekonstrüksiyonu ve derin öğrenme tabanlı tanı desteği</div>
         </div>
         <div class="mdr-career-item c-purple">
-          <div class="mdr-career-date">2012</div>
-          <div class="mdr-career-role"><strong>Doktora (Ph.D.)</strong><br>Gebze Teknik Üniversitesi, Fizik</div>
+          <div class="mdr-career-date">04 &bull; Üniversite–Sanayi İş Birliği</div>
+          <div class="mdr-career-role">Test, karakterizasyon, danışmanlık ve nitelikli araştırmacı yetiştirme</div>
         </div>
       </div>
     </div>
@@ -417,14 +416,14 @@ const p02_tr = `
 
 const p02_en = `
 <div class="mdr-wrap">
-  ${hero('About Us &bull; Application and Research Center (Uyg-Ar)', 'ITU Medical Devices Application and Research Center (MEDAR)', 'Our institutional profile, mission, vision, regulatory mandate, and leadership biography.')}
+  ${hero('About Us &bull; Application and Research Center (Uyg-Ar)', 'ITU Medical Devices Application and Research Center (MEDAR)', 'Our institutional profile, mission, vision, regulatory mandate, and multidisciplinary research structure.')}
 
   <div class="mdr-card mdr-card--flat" style="margin-bottom:20px;">
     <div class="mdr-meta-row">
       <h2 style="margin:0;">Institutional Profile &amp; Center Type</h2>
       <span class="mdr-tag mdr-tag--green">Application and Research Center (Uyg-Ar)</span>
     </div>
-    <p><strong>Istanbul Technical University Medical Devices Application and Research Center (MEDAR)</strong> is an official <strong>Application and Research Center (Uyg-Ar)</strong> affiliated with the ITU Rectorate under the Regulation published in Official Gazette No. 30903 on September 29, 2019. Directed by <strong>Prof. Dr. Nurcan DOĞAN</strong> together with the <strong>NurCanLab</strong> research ecosystem, MEDAR conducts multidisciplinary research in next-generation medical devices, Magnetic Particle Imaging (MPI), biosensors, advanced signal processing, AI, and theranostic biomaterials.</p>
+    <p><strong>Istanbul Technical University Medical Devices Application and Research Center (MEDAR)</strong> is an official <strong>Application and Research Center (Uyg-Ar)</strong> affiliated with the ITU Rectorate under the Regulation published in Official Gazette No. 30903 on September 29, 2019. Uniting academic expertise across ITU's science and engineering faculties under one institutional roof, MEDAR conducts multidisciplinary R&amp;D in next-generation medical devices, Magnetic Particle Imaging (MPI), biosensors, advanced signal processing, AI, and theranostic biomaterials.</p>
   </div>
 
   <div class="mdr-grid-2">
@@ -466,34 +465,33 @@ const p02_en = `
   <div class="mdr-card mdr-card--flat mdr-top-navy">
     <div class="mdr-grid-bio">
       <div>
-        <span class="mdr-kicker">Center Director</span>
-        <h2 style="font-size:22px;margin-bottom:4px;">Prof. Dr. Nurcan DOĞAN</h2>
-        <div class="mdr-sub">Faculty of Science and Letters, Department of Physics Engineering, ITU</div>
-        <p>Prof. Dr. Nurcan Doğan is the Director of ITU Medical Devices Application and Research Center (MEDAR) and a Professor of Physics Engineering at Istanbul Technical University. She earned her Ph.D. in Physics from Gebze Technical University and conducted postdoctoral research at the <strong>University of California, Berkeley</strong> and <strong>Lawrence Berkeley National Laboratory (LBNL)</strong>.</p>
-        <p>Her research focuses on <strong>Magnetic Particle Imaging (MPI) scanners and relaxometry</strong>, superparamagnetic nanoparticles (SPION), quantum optics, biomedical biosensors, and AI-assisted diagnostic systems.</p>
+        <span class="mdr-kicker">Institutional Structure &amp; Collaboration</span>
+        <h2 style="font-size:21px;margin-bottom:8px;">Multidisciplinary Research Ecosystem</h2>
+        <p>ITU MEDAR brings together researchers from Physics Engineering, Molecular Biology &amp; Genetics, Metallurgical &amp; Materials Engineering, Electrical-Electronics, and Computer Engineering to execute an integrated R&amp;D pipeline from fundamental science to functional medical device prototypes.</p>
+        <p>Through TÜBİTAK, ITU BAP, Horizon Europe, and industry-backed initiatives, the center advances national healthcare technology capacity while training graduate and postdoctoral researchers.</p>
         <div class="mdr-btn-row">
-          <a href="mailto:nurcandogan@itu.edu.tr" class="mdr-btn mdr-btn--navy">nurcandogan@itu.edu.tr</a>
-          <a href="https://akademi.itu.edu.tr/nurcandogan" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">ITU Akademi Profile &rarr;</a>
-          <a href="https://scholar.google.com/citations?user=8-Yl4vEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">Google Scholar &rarr;</a>
+          <a href="/hakkimizda/organizasyon-semasi" class="mdr-btn mdr-btn--navy">Organization Chart &rarr;</a>
+          <a href="/ekibimiz" class="mdr-btn mdr-btn--outline">Governance &amp; Team &rarr;</a>
+          <a href="/arastirma-ve-altyapi/laboratuvarlar" class="mdr-btn mdr-btn--outline">Laboratory Infrastructure &rarr;</a>
         </div>
       </div>
       <div class="mdr-career-col">
-        <span class="mdr-kicker mdr-kicker--navy">Academic Career Summary</span>
+        <span class="mdr-kicker mdr-kicker--navy">Strategic Focus Pillars</span>
         <div class="mdr-career-item">
-          <div class="mdr-career-date">2023 – Present</div>
-          <div class="mdr-career-role"><strong>Professor &amp; Center Director</strong><br>ITU Physics Engineering / MEDAR</div>
+          <div class="mdr-career-date">01 &bull; Medical Devices &amp; Imaging</div>
+          <div class="mdr-career-role">Original MPI scanner/relaxometer hardware and portable diagnostic systems</div>
         </div>
         <div class="mdr-career-item c-amber">
-          <div class="mdr-career-date">Postdoctoral Research</div>
-          <div class="mdr-career-role"><strong>Postdoctoral Researcher</strong><br>UC Berkeley &amp; LBNL, USA</div>
+          <div class="mdr-career-date">02 &bull; Biosensors &amp; Nanobiotechnology</div>
+          <div class="mdr-career-role">Nanoplasmonic, electrochemical, and flexible biosensor platforms</div>
         </div>
         <div class="mdr-career-item c-green">
-          <div class="mdr-career-date">2012 – 2023</div>
-          <div class="mdr-career-role"><strong>Assoc. Prof. / Asst. Prof.</strong><br>Gebze Technical University</div>
+          <div class="mdr-career-date">03 &bull; Signal Processing &amp; AI</div>
+          <div class="mdr-career-role">Biomedical image reconstruction and deep learning diagnostic support</div>
         </div>
         <div class="mdr-career-item c-purple">
-          <div class="mdr-career-date">2012</div>
-          <div class="mdr-career-role"><strong>Ph.D. in Physics</strong><br>Gebze Technical University</div>
+          <div class="mdr-career-date">04 &bull; University–Industry Collaboration</div>
+          <div class="mdr-career-role">Testing, characterization, technical consultancy, and researcher training</div>
         </div>
       </div>
     </div>
@@ -1451,12 +1449,12 @@ const p06_tr = `
         </div>
 
         <div class="mdr-card mdr-card--soft mdr-left-purple">
-          <span class="mdr-kicker mdr-kicker--purple">Ulaşım ve Profiller</span>
-          <h2>Kampüse Ulaşım ve Akademik Profiller</h2>
+          <span class="mdr-kicker mdr-kicker--purple">Ulaşım ve Başvuru</span>
+          <h2>Kampüse Ulaşım ve Kurumsal Kanallar</h2>
           <p><strong>Metro:</strong> M2 Yenikapı–Hacıosman hattının <em>"İTÜ – Ayazağa"</em> durağından kampüse doğrudan erişilebilir. Laboratuvar ziyaretleri için önceden e-posta ile randevu alınması önerilir.</p>
           <div class="mdr-btn-row" style="margin-top:auto;">
-            <a href="https://akademi.itu.edu.tr/nurcandogan" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">İTÜ Akademi &rarr;</a>
-            <a href="https://scholar.google.com/citations?user=8-Yl4vEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">Google Scholar &rarr;</a>
+            <a href="/ekibimiz#medar-basvuru-formu" class="mdr-btn mdr-btn--navy">Online Başvuru Formu &rarr;</a>
+            <a href="/ekibimiz" class="mdr-btn mdr-btn--outline">Ekibimiz ve Profiller &rarr;</a>
           </div>
         </div>
       </div>
@@ -1511,12 +1509,12 @@ const p06_en = `
         </div>
 
         <div class="mdr-card mdr-card--soft mdr-left-purple">
-          <span class="mdr-kicker mdr-kicker--purple">Access &amp; Profiles</span>
-          <h2>Campus Access &amp; Academic Profiles</h2>
+          <span class="mdr-kicker mdr-kicker--purple">Access &amp; Applications</span>
+          <h2>Campus Access &amp; Institutional Channels</h2>
           <p><strong>Metro:</strong> M2 Yenikapı–Hacıosman line, exit at <em>"İTÜ – Ayazağa"</em> station. Prior appointment via e-mail is recommended for laboratory visits.</p>
           <div class="mdr-btn-row" style="margin-top:auto;">
-            <a href="https://akademi.itu.edu.tr/nurcandogan" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">ITU Akademi &rarr;</a>
-            <a href="https://scholar.google.com/citations?user=8-Yl4vEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="mdr-btn mdr-btn--outline">Google Scholar &rarr;</a>
+            <a href="/ekibimiz#medar-basvuru-formu" class="mdr-btn mdr-btn--navy">Online Application Form &rarr;</a>
+            <a href="/ekibimiz" class="mdr-btn mdr-btn--outline">Team &amp; Profiles &rarr;</a>
           </div>
         </div>
       </div>
@@ -1536,49 +1534,41 @@ const p06_en = `
 // ============================================================================
 const p07_tr = `
 <div class="mdr-wrap">
-  ${hero('Hakkımızda &bull; İTÜ MEDAR', 'Tarihçe ve Kuruluş', "İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)'nin kurumsal kuruluşu ve temel fizikten kliniğe uzanan bilimsel gelişim çizgisi.")}
+  ${hero('Hakkımızda &bull; İTÜ MEDAR', 'Tarihçe ve Kuruluş', "İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)'ın kurumsal kuruluş süreci ve disiplinlerarası Ar-Ge gelişim çizgisi.")}
 
   <div class="mdr-card mdr-card--flat">
     <span class="mdr-kicker">Kurumsal Kilometre Taşları</span>
-    <h2 style="margin-bottom:14px;">İTÜ MEDAR Gelişim Çizgisi</h2>
-
-    <div class="mdr-timeline-item">
-      <div class="mdr-tl-year">2012</div>
-      <div class="mdr-tl-content">
-        <h3>Manyetik Nanomalzemeler ve Biyomedikal Görüntüleme Temelleri</h3>
-        <p>Prof. Dr. Nurcan DOĞAN'ın doktora çalışmalarıyla başlayan süreçte süperparamanyetik nanoparçacıkların (SPION) biyomedikal görüntüleme ve tanı sistemlerindeki potansiyeli üzerine araştırmalar başlatıldı.</p>
-      </div>
-    </div>
-
-    <div class="mdr-timeline-item">
-      <div class="mdr-tl-year mdr-tl-year--amber">2015</div>
-      <div class="mdr-tl-content mdr-tl-content--amber">
-        <h3>Uluslararası Araştırmalar: UC Berkeley &amp; Lawrence Berkeley Lab</h3>
-        <p>ABD'de UC Berkeley ve Lawrence Berkeley National Laboratory bünyesinde yürütülen doktora sonrası araştırmalar ile Manyetik Parçacık Görüntüleme (MPI) donanımları ve kuantum optik konularında ileri düzey uluslararası deneyim kazanıldı.</p>
-      </div>
-    </div>
+    <h2 style="margin-bottom:14px;">İTÜ MEDAR Kurumsal Gelişim Çizgisi</h2>
 
     <div class="mdr-timeline-item">
       <div class="mdr-tl-year">2019</div>
       <div class="mdr-tl-content">
-        <h3>Merkez Yönetmeliğinin Resmî Gazete'de Yayımlanması</h3>
-        <p><strong>29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete</strong>'de yayımlanan yönetmelik ile <strong>İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi</strong> resmî Uygulama ve Araştırma Merkezi (Uyg-Ar) statüsüyle kuruldu.</p>
+        <h3>Merkez Yönetmeliğinin Resmî Gazete'de Yayımlanması ve Kuruluş</h3>
+        <p><strong>29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete</strong>'de yayımlanan yönetmelik ile <strong>İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR)</strong>, İTÜ Rektörlüğü'ne bağlı resmî Uygulama ve Araştırma Merkezi (Uyg-Ar) statüsüyle kuruldu.</p>
       </div>
     </div>
 
     <div class="mdr-timeline-item">
-      <div class="mdr-tl-year mdr-tl-year--green">2021</div>
+      <div class="mdr-tl-year mdr-tl-year--amber">2020–2021</div>
+      <div class="mdr-tl-content mdr-tl-content--amber">
+        <h3>Laboratuvar Altyapısının Kurulması ve Ulusal Ar-Ge Projeleri</h3>
+        <p>İTÜ Ayazağa Yerleşkesi bünyesinde tıbbi cihaz donanımı, manyetik görüntüleme, biyosensör ve fonksiyonel malzeme karakterizasyonu için temel araştırma altyapısı oluşturuldu; TÜBİTAK ve İTÜ BAP destekli ilk ulusal projeler başlatıldı.</p>
+      </div>
+    </div>
+
+    <div class="mdr-timeline-item">
+      <div class="mdr-tl-year mdr-tl-year--green">2022–2023</div>
       <div class="mdr-tl-content mdr-tl-content--green">
-        <h3>Özgün MPI Relaxometre Geliştirilmesi</h3>
-        <p>Süperparamanyetik nanoparçacıkların dinamik manyetik karakterizasyonu için Türkiye'deki ilk özgün Manyetik Parçacık Görüntüleme Relaxometre cihazı geliştirildi ve uluslararası literatüre kazandırıldı (JMMM).</p>
+        <h3>Özgün Cihaz Prototipleri ve Disiplinlerarası Yapılanma</h3>
+        <p>Manyetik Parçacık Görüntüleme (MPI) Relaxometre donanımı ile nanoplasmonik, elektrokimyasal ve esnek biyosensör platformlarında özgün prototipler geliştirildi; fizik mühendisliği, moleküler biyoloji ve genetik ile metalurji ve malzeme mühendisliği birikimleri ortak bir kurumsal çatı altında güçlendirildi.</p>
       </div>
     </div>
 
     <div class="mdr-timeline-item">
-      <div class="mdr-tl-year mdr-tl-year--purple">2023+</div>
+      <div class="mdr-tl-year mdr-tl-year--purple">2024–Günümüz</div>
       <div class="mdr-tl-content mdr-tl-content--purple">
-        <h3>İTÜ MEDAR ve Disiplinlerarası Ekosistemin Genişlemesi</h3>
-        <p>Prof. Dr. Nurcan DOĞAN'ın İTÜ Fizik Mühendisliği Bölümü'ne katılması ve Merkez Müdürlüğü göreviyle birlikte; tıbbi cihaz donanımı, yapay zekâ algoritmaları ve fonksiyonel biyomalzemeler İTÜ MEDAR çatısı altında ulusal ve uluslararası projelerle büyütülmektedir.</p>
+        <h3>Uluslararası İş Birlikleri ve Sürdürülebilir Araştırma Ekosistemi</h3>
+        <p>TÜBİTAK 1001, İTÜ BAP ve Horizon Europe / MSCA programları ekseninde ulusal ve uluslararası iş birlikleri genişletilmekte; yüksek etki faktörlü SCI/SCI-E yayın çıktıları, yeni nesil tanı/teranostik teknolojileri ve lisansüstü/doktora sonrası araştırmacı yetiştirme faaliyetleri sürdürülmektedir.</p>
       </div>
     </div>
   </div>
@@ -1586,49 +1576,41 @@ const p07_tr = `
 
 const p07_en = `
 <div class="mdr-wrap">
-  ${hero('About Us &bull; ITU MEDAR', 'History &amp; Establishment', 'Institutional establishment and scientific evolution of Istanbul Technical University Medical Devices Application and Research Center (MEDAR).')}
+  ${hero('About Us &bull; ITU MEDAR', 'History &amp; Establishment', 'Institutional establishment and multidisciplinary R&amp;D evolution of Istanbul Technical University Medical Devices Application and Research Center (MEDAR).')}
 
   <div class="mdr-card mdr-card--flat">
     <span class="mdr-kicker">Institutional Milestones</span>
-    <h2 style="margin-bottom:14px;">ITU MEDAR Development Timeline</h2>
-
-    <div class="mdr-timeline-item">
-      <div class="mdr-tl-year">2012</div>
-      <div class="mdr-tl-content">
-        <h3>Foundations in Magnetic Nanomaterials &amp; Biomedical Imaging</h3>
-        <p>Initial doctoral research by Prof. Dr. Nurcan DOĞAN explored superparamagnetic iron oxide nanoparticles (SPION) for biomedical diagnostic and imaging applications.</p>
-      </div>
-    </div>
-
-    <div class="mdr-timeline-item">
-      <div class="mdr-tl-year mdr-tl-year--amber">2015</div>
-      <div class="mdr-tl-content mdr-tl-content--amber">
-        <h3>International Research at UC Berkeley &amp; LBNL</h3>
-        <p>Postdoctoral research at University of California, Berkeley and Lawrence Berkeley National Laboratory advanced expertise in Magnetic Particle Imaging (MPI) hardware and quantum optics.</p>
-      </div>
-    </div>
+    <h2 style="margin-bottom:14px;">ITU MEDAR Institutional Development Timeline</h2>
 
     <div class="mdr-timeline-item">
       <div class="mdr-tl-year">2019</div>
       <div class="mdr-tl-content">
         <h3>Official Establishment Regulation (Official Gazette No. 30903)</h3>
-        <p><strong>Istanbul Technical University Medical Devices Application and Research Center</strong> was formally established as an Application and Research Center (Uyg-Ar) on <strong>September 29, 2019</strong>.</p>
+        <p><strong>Istanbul Technical University Medical Devices Application and Research Center (MEDAR)</strong> was formally established as an official Application and Research Center (Uyg-Ar) affiliated with the ITU Rectorate on <strong>September 29, 2019</strong>.</p>
       </div>
     </div>
 
     <div class="mdr-timeline-item">
-      <div class="mdr-tl-year mdr-tl-year--green">2021</div>
+      <div class="mdr-tl-year mdr-tl-year--amber">2020–2021</div>
+      <div class="mdr-tl-content mdr-tl-content--amber">
+        <h3>Laboratory Infrastructure &amp; National R&amp;D Projects</h3>
+        <p>Core research infrastructure for medical device instrumentation, magnetic imaging, biosensors, and functional material characterization was established at ITU Ayazağa Campus, launching initial TÜBİTAK and ITU BAP supported projects.</p>
+      </div>
+    </div>
+
+    <div class="mdr-timeline-item">
+      <div class="mdr-tl-year mdr-tl-year--green">2022–2023</div>
       <div class="mdr-tl-content mdr-tl-content--green">
-        <h3>First Original MPI Relaxometer in Türkiye</h3>
-        <p>Indigenous MPI Relaxometer developed for dynamic magnetic nanoparticle characterization and published in the <em>Journal of Magnetism and Magnetic Materials (JMMM)</em>.</p>
+        <h3>Original Device Prototypes &amp; Multidisciplinary Structure</h3>
+        <p>Original hardware prototypes including Magnetic Particle Imaging (MPI) Relaxometry and nanoplasmonic, electrochemical, and flexible biosensor platforms were developed while strengthening multidisciplinary collaboration across physics engineering, molecular biology &amp; genetics, and materials engineering.</p>
       </div>
     </div>
 
     <div class="mdr-timeline-item">
-      <div class="mdr-tl-year mdr-tl-year--purple">2023+</div>
+      <div class="mdr-tl-year mdr-tl-year--purple">2024–Present</div>
       <div class="mdr-tl-content mdr-tl-content--purple">
-        <h3>Expansion of the ITU MEDAR Multidisciplinary Ecosystem</h3>
-        <p>Under Center Director Prof. Dr. Nurcan DOĞAN at ITU Department of Physics Engineering, medical device hardware, AI algorithms, and theranostic biomaterials continue to grow through TÜBİTAK, ITU BAP, and Horizon Europe initiatives.</p>
+        <h3>International Collaborations &amp; Sustainable Research Ecosystem</h3>
+        <p>Through TÜBİTAK 1001, ITU BAP, and Horizon Europe / MSCA initiatives, ITU MEDAR continues to expand international research partnerships, high-impact SCI/SCI-E outputs, next-generation diagnostic/theranostic technologies, and graduate/postdoctoral training.</p>
       </div>
     </div>
   </div>

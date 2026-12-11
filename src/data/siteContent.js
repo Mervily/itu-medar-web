@@ -144,44 +144,36 @@ export const RESEARCH_AREAS = [
 
 export const HISTORY_MILESTONES = [
   {
-    year: '2012',
-    accent: '#0072bc',
-    titleTr: 'Manyetik Nanomalzemeler ve Biyomedikal Görüntüleme Temelleri',
-    titleEn: 'Foundations in Magnetic Nanomaterials & Biomedical Imaging',
-    descTr: 'Prof. Dr. Nurcan DOĞAN\'ın doktora araştırmalarıyla süperparamanyetik nanoparçacıkların (SPION) biyomedikal görüntüleme ve tanı sistemlerindeki potansiyeli üzerine çalışmalar başlatıldı.',
-    descEn: 'Foundational research initiated on superparamagnetic nanoparticles (SPION) and their applications in biomedical diagnostics and imaging.'
-  },
-  {
-    year: '2015',
-    accent: '#f59e0b',
-    titleTr: 'Uluslararası Araştırmalar: UC Berkeley & Lawrence Berkeley National Laboratory',
-    titleEn: 'International Research: UC Berkeley & Lawrence Berkeley Lab',
-    descTr: 'ABD\'de UC Berkeley ve LBNL bünyesinde yürütülen doktora sonrası araştırmalarla Manyetik Parçacık Görüntüleme (MPI) donanımları ve kuantum optik alanında ileri düzey uluslararası deneyim kazanıldı.',
-    descEn: 'Postdoctoral research at UC Berkeley and LBNL advanced international expertise in Magnetic Particle Imaging (MPI) hardware and quantum optics.'
-  },
-  {
     year: '2019',
-    accent: '#38bdf8',
-    titleTr: 'Merkez Yönetmeliğinin Resmî Gazete\'de Yayımlanması',
-    titleEn: 'Official Establishment Regulation Published',
-    descTr: '29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete\'de yayımlanan yönetmelik ile İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (Uyg-Ar) kurumsal statü kazandı.',
-    descEn: 'Istanbul Technical University Medical Devices Application and Research Center was officially established via Regulation published in Official Gazette No. 30903 on September 29, 2019.'
+    accent: '#0072bc',
+    titleTr: 'Merkez Yönetmeliğinin Resmî Gazete\'de Yayımlanması ve Kuruluş',
+    titleEn: 'Official Establishment Regulation Published (No. 30903)',
+    descTr: '29 Eylül 2019 tarihli ve 30903 sayılı Resmî Gazete\'de yayımlanan yönetmelik ile İstanbul Teknik Üniversitesi Tıbbi Cihazlar Uygulama ve Araştırma Merkezi (MEDAR) resmî Uygulama ve Araştırma Merkezi (Uyg-Ar) statüsüyle kuruldu.',
+    descEn: 'Istanbul Technical University Medical Devices Application and Research Center (MEDAR) was officially established as an Application and Research Center (Uyg-Ar) on September 29, 2019.'
   },
   {
-    year: '2021',
+    year: '2020–2021',
+    accent: '#f59e0b',
+    titleTr: 'Laboratuvar Altyapısının Kurulması ve Ulusal Ar-Ge Projeleri',
+    titleEn: 'Laboratory Infrastructure & National R&D Projects',
+    descTr: 'İTÜ Ayazağa Yerleşkesi bünyesinde tıbbi cihaz donanımı, manyetik görüntüleme, biyosensör ve fonksiyonel malzeme karakterizasyonu için temel araştırma altyapısı oluşturuldu; TÜBİTAK ve İTÜ BAP destekli projeler başlatıldı.',
+    descEn: 'Core research infrastructure for medical device instrumentation, magnetic imaging, biosensors, and functional materials was established at ITU Ayazağa Campus alongside initial TÜBİTAK and ITU BAP grants.'
+  },
+  {
+    year: '2022–2023',
     accent: '#10b981',
-    titleTr: 'Özgün MPI Relaxometre Sisteminin Geliştirilmesi',
-    titleEn: 'Development of Original MPI Relaxometer System',
-    descTr: 'Süperparamanyetik nanoparçacıkların dinamik manyetik karakterizasyonu için Türkiye\'deki ilk özgün MPI Relaxometre cihazı geliştirildi ve uluslararası literatüre kazandırıldı (JMMM).',
-    descEn: 'First original MPI Relaxometer system in Türkiye developed for dynamic magnetic nanoparticle characterization and published in JMMM.'
+    titleTr: 'Özgün Cihaz Prototipleri ve Disiplinlerarası Yapılanma',
+    titleEn: 'Original Device Prototypes & Multidisciplinary Structure',
+    descTr: 'Manyetik Parçacık Görüntüleme (MPI) Relaxometre donanımı ile nanoplasmonik, elektrokimyasal ve esnek biyosensör platformlarında özgün prototipler geliştirildi; fizik, moleküler biyoloji/genetik ve malzeme mühendisliği birikimleri ortak kurumsal çatı altında güçlendirildi.',
+    descEn: 'Original prototypes including MPI Relaxometry and nanoplasmonic, electrochemical, and flexible biosensor platforms were developed while strengthening multidisciplinary collaboration across science and engineering faculties.'
   },
   {
-    year: '2023+',
+    year: '2024–Günümüz',
     accent: '#8b5cf6',
-    titleTr: 'İTÜ MEDAR Ekosisteminin Genişlemesi',
-    titleEn: 'Expansion of the ITU MEDAR Research Ecosystem',
-    descTr: 'Prof. Dr. Nurcan DOĞAN\'ın İTÜ Fizik Mühendisliği Bölümü\'ne katılması ve Merkez Müdürlüğü göreviyle birlikte; medikal cihaz donanımı, yapay zekâ ve teranostik biyomalzemeler tek çatı altında birleştirilerek ulusal ve uluslararası projelerle büyütüldü.',
-    descEn: 'Under the directorship of Prof. Dr. Nurcan DOĞAN at ITU Physics Engineering, medical hardware, AI signal processing, and theranostic biomaterials were united under a multidisciplinary research hub.'
+    titleTr: 'Uluslararası İş Birlikleri ve Sürdürülebilir Araştırma Ekosistemi',
+    titleEn: 'International Collaborations & Sustainable Research Ecosystem',
+    descTr: 'TÜBİTAK 1001, İTÜ BAP ve Horizon Europe / MSCA programları ekseninde ulusal ve uluslararası konsorsiyumlara katılım artırılmakta; yüksek etki faktörlü SCI/SCI-E yayın çıktıları ve lisansüstü/doktora sonrası araştırmacı yetiştirme faaliyetleri sürdürülmektedir.',
+    descEn: 'Through TÜBİTAK 1001, ITU BAP, and Horizon Europe / MSCA programs, ITU MEDAR expands international research partnerships, high-impact SCI/SCI-E publications, and graduate/postdoctoral training.'
   }
 ];
 
