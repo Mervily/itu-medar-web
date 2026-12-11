@@ -701,14 +701,29 @@ const I18N_CODE = `(function(){
 
     if (input) {
       input.setAttribute('autocomplete', 'off');
+      function detachLegacySearchRedirect(){
+        try { if (window.jQuery) window.jQuery(input).off('keyup'); } catch(e){}
+      }
+      detachLegacySearchRedirect();
+      window.addEventListener('load', detachLegacySearchRedirect);
+      setTimeout(detachLegacySearchRedirect, 500);
+      input.addEventListener('keyup', function(e){
+        if (e.key === 'Enter' || e.keyCode === 13 || e.which === 13) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          return false;
+        }
+      }, true);
       input.addEventListener('input', function(){
         syncSwitcherVisibility();
         renderResults(input.value);
       });
       input.addEventListener('keydown', function(e){
-        if (e.key === 'Enter') {
+        if (e.key === 'Enter' || e.keyCode === 13) {
           e.preventDefault();
           e.stopPropagation();
+          e.stopImmediatePropagation();
           var wasShown = (resBox.style.display === 'block');
           var matches = renderResults(input.value);
           if (wasShown && matches.length === 1) {
@@ -720,7 +735,7 @@ const I18N_CODE = `(function(){
           if (closeBtn) closeBtn.click();
           setTimeout(syncSwitcherVisibility, 100);
         }
-      });
+      }, true);
     }
   }
 
